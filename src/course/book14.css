@@ -1,0 +1,56 @@
+/* Книга первая. Цвет и текстовая маркировка используются вместе. */
+html{--blue14:#245774;--audio14:#edf5f8;--danger14:#9e3020;--err14:#fff0e9;--wood14:#f7eddb;--task14:#6c4c8e}
+html[data-theme=dark]{--blue14:#aed9ed;--audio14:#173846;--danger14:#ffb395;--err14:#432726;--wood14:#3a3028;--task14:#dec0fa}
+nav{gap:12px}nav button{font-size:.93rem;font-weight:600;padding:10px 15px}
+nav button[aria-current]{background:var(--wine);color:var(--paper)}
+.tools14{display:flex;align-items:center;gap:14px}.tools14 button{font-weight:500}
+.cover{margin-top:clamp(24px,5.4vh,70px)}.cover .offer{max-width:545px}.cover .where{margin-bottom:0}.cover .row{gap:10px}
+.cover .start14 .tourStart{font-weight:500;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.under14{font-size:.84rem;color:var(--muted);margin:0 0 10px}.under14 button{font-size:inherit;padding:3px 2px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.start14+.under14{margin-top:-7px}.cover .homeSound{margin-top:8px}
+.cover .scope13{max-width:470px}
+#tour{padding:20px;width:min(374px,calc(100% - 16px));max-height:66dvh;position:fixed;margin:0;box-shadow:0 12px 48px #15171644;border:1px solid var(--wine)}
+#tour h3{margin:.5em 0}#tour p{font-size:.97rem;line-height:1.5}#tour button{font-size:.88rem;padding:10px}
+#tour .row{justify-content:space-between;gap:1px}#tour::backdrop{background:transparent}
+html:has(#tour[open]){overflow:hidden}
+.lit14{position:relative;z-index:9;outline:3px solid var(--gold)!important;outline-offset:3px;box-shadow:0 0 0 160vmax #071c17a8!important;background:var(--white)}
+header:has(.lit14){z-index:12}
+body:has(main .lit14) header{z-index:1}
+#main .listen{border-color:color-mix(in srgb,var(--blue14) 36%,var(--paper));background:var(--audio14);color:var(--blue14)}
+#main .listen i{background:var(--blue14);color:var(--paper)}#main .listen:hover{box-shadow:0 0 0 2px var(--blue14)}
+#main .listen.playing{color:var(--good);background:var(--pale)}
+.aim14{padding:5px 0 5px 19px;border-left:3px solid var(--wine);margin:-2px 0 28px;line-height:1.56}
+.aim14 b,.example14 h3{display:block;color:var(--wine);margin:0 0 5px;font:600 .8rem/1.6 Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:.09em}
+.example14,.action{background:var(--wood14);padding:clamp(16px,3vw,25px);margin:24px 0;border-radius:12px}
+.example14 h3{color:var(--accent13)}.example14 p:first-of-type{margin-top:6px}
+.bars{margin:6px 0 22px;gap:6px}.bars button:before{border-radius:3px}.bars button.here:before{height:7px}
+.test,.seq{border-top:3px solid var(--task14);border-radius:11px;box-shadow:0 4px 16px #32194b05;scroll-margin-top:94px}
+.test>.tag,.seq>.tag{color:var(--task14);line-height:1.7}
+.state14{display:block;float:right;font-weight:500;color:var(--muted);letter-spacing:0;text-transform:none;font-size:.85rem}
+.test h3{clear:both;line-height:1.36}.test label{display:block;margin:18px 0 8px;font-size:.94rem;font-weight:600}
+.test input,.test textarea{display:block;margin-top:6px;font-weight:400;font-size:1rem;background:var(--paper);border-color:var(--muted)}
+.test .choice[aria-pressed=true]{background:var(--pale);border-color:var(--wine);box-shadow:inset 4px 0 0 var(--wine)}
+.test .choice{margin:5px 0;padding:11px 15px;line-height:1.5}
+.draftMsg{min-height:22px;margin-top:4px}.aid14{display:flex;flex-wrap:wrap;gap:0 16px;border-top:1px solid var(--line);margin-top:12px}
+.aid14 button{padding:6px 0;font-size:.87rem}.test .hint14:not(:empty){padding:14px 17px;background:var(--wood14);border-left:3px solid var(--gold)}
+.test .hint14 b{color:var(--accent13)}.test .hint14 p{margin:4px 0}.test .wrong14{border-left:4px solid var(--danger14);background:var(--err14)}
+.test .wrong14>b,.error14,[data-conflict]{color:var(--danger14)}
+.test .result.yes{border-left:4px solid var(--good)}.test .result:focus,.test .hint14:focus,.test h3:focus-visible,.freeReply:focus{outline:2px solid var(--wine);outline-offset:4px}
+.test button:disabled{opacity:.65}.practice14 span{flex:1}.practice14>small{max-width:92px}
+#found14{max-height:48dvh;overflow:auto}#found14 .toc{font-size:.95rem}.toc small{flex-shrink:0}
+#deck{z-index:8}
+@media(max-width:680px){.openBook .toc>i{flex:0 0 2ch;white-space:nowrap}}
+@media(max-width:1050px){.tools14{gap:6px}.tools14 button span{display:none}nav{gap:5px}nav button{padding:7px 10px;font-size:.86rem}.cover .row{gap:7px}.start14+.under14{margin-top:3px}}
+@media(max-width:780px){.logo span{display:none}.tools14 [data-nav=guide]{border:1px solid var(--line);width:38px;min-height:38px;border-radius:50%;font-size:1.1rem}nav button{padding:8px 6px}.wrap{width:94%}}
+@media(max-width:620px){.wrap{display:grid;grid-template-columns:1fr auto;grid-template-rows:43px 40px;gap:0;width:92%;padding:2px 0 5px}.logo{justify-self:start;font-size:.9rem}.logo span{display:inline}.logo svg{display:block}nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:2px}.tools14{grid-column:2;grid-row:1}.tools14 button#skin,.tools14 button[data-nav=guide]{min-height:34px;width:34px;padding:2px}nav button{font-size:.84rem;min-height:38px;padding:5px 8px}
+ .cover .row{align-items:center;gap:3px}.cover .row .tourStart{padding-left:1px}.cover .scope13{font-size:.88rem}.cover .under14{font-size:.81rem}
+ .cover h1{font-size:clamp(2.1rem,9.1vw,3rem)}.start14+.under14{margin-top:0}
+ .cover figure{padding:0}.cover .offer{max-width:none}.cover .homeSound{margin-top:4px}
+ .test>.tag .state14{float:none;margin-top:4px}.test h3{font-size:1.23rem}.test,.seq{scroll-margin-top:104px}
+ .cover .row .primary{font-size:.94rem}.practice14>small{font-size:.77rem}
+ .aim14{font-size:.96rem}#tour{padding:14px}#tour button{padding:6px}#tour p{font-size:.9rem}
+ html{scroll-padding-top:110px}.tools14 button[data-nav=guide]{font-size:.94rem}.bookLinks{gap:4px}
+}
+@media(max-width:365px){nav button{padding:5px 4px;font-size:.78rem}.cover .stamp{font-size:.64rem}.cover .scope13{font-size:.8rem}.cover .row .primary{font-size:.89rem}.cover p{font-size:.94rem}.cover .under14{font-size:.78rem}.cover h1{font-size:2.04rem}.cover .homeSound small{font-size:.79rem}}
+@media print{.aid14,.draftMsg,.tools14,.freeMsg,.state14{display:none!important}.test input,.test textarea{display:none}.test .result{color:black}#main .listen{background:none!important;color:inherit!important}}
+

@@ -1,0 +1,11 @@
+#scope{font:inherit;display:block;width:100%;max-width:100%;background:var(--white);color:var(--ink);padding:12px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:.97rem;line-height:1.5;margin:14px 0;cursor:pointer}
+.consent input[type=checkbox]{flex:0 0 21px;width:21px;height:21px;margin:2px 0 0;accent-color:var(--wine)}
+#impact{margin:12px 0;font-size:.95rem}#impact li{margin:3px 0}
+#backupTitle{scroll-margin-top:100px}
+#readStatus{border-top:1px solid var(--line);margin-top:30px;padding:16px 0 0;color:var(--good);font-weight:700;font-size:.9rem}
+#readStatus+.btm{border:0;margin-top:0}#savedNote{background:var(--white);padding:10px;border-left:3px solid var(--wine)}
+.introLog h2{margin-top:10px}
+.historyActions{margin-top:16px}
+.historyActions button,.historyReset{font-size:.92rem}
+@media print{.listen[data-play]{display:inline!important;background:transparent!important;border:0!important;color:inherit!important;font-size:inherit!important;font-weight:600!important;min-height:0!important;padding:0!important}.listen i,#readStatus{display:none!important}.sounds{display:flex;gap:8px}}

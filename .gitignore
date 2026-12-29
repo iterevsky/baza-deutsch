@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+/build/
+/layout.json
+/pairs.json
+/pairs.txt
+/evidence/
+/logs/
+/src/Сборка.html

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103f36">
+<meta name="description" content="БАЗА. DEUTSCH — немецкий язык с нуля. Введение и шесть занятий с озвучкой, начало A1.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="БАЗА Deutsch">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<title>БАЗА. DEUTSCH · Немецкий язык с нуля · Издание 1.4.2</title>
+<link rel="stylesheet" href="./styles/book.css">
+<link rel="stylesheet" href="./styles/pwa.css">
+<body>
+<header><div class="wrap">
+<button data-nav="home" class="logo" aria-label="На обложку"><svg viewBox="0 0 30 24" width="30" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M15 22Q8 17 1 19V4Q8 2 15 7Q22 2 29 4V19Q22 17 15 22ZM15 7V22M5 1Q10 1 15 4Q20 1 25 1"/></g></svg>БАЗА.<span> Немецкий</span></button>
+<nav aria-label="Разделы книги"><button data-nav="toc">Учиться</button><button data-nav="practice">Практика</button><button data-nav="diary">Мой прогресс</button></nav>
+<div class="tools14"><button data-nav="guide" title="Помощь и экскурсия" aria-label="Помощь и экскурсия">?<span> Помощь</span></button><button id="skin" aria-label="Изменить тему"></button></div>
+</div></header>
+<div id="problem" role="alert" hidden></div>
+<dialog id="tour" aria-labelledby="tourHead"></dialog><main id="main"></main>
+<dialog id="popup" aria-labelledby="popTitle"><div class="popupTop"><b id="popTitle"></b><button id="close" aria-label="Закрыть окно">×</button></div><div id="inside"></div></dialog>
+<div id="deck" hidden><div class="controller">
+<button id="pause" aria-label="Приостановить">Ⅱ</button>
+<div class="playerText"><b id="now">Пример</b><div class="rail"><i id="elapsed"></i></div></div>
+<button id="restart" aria-label="Сначала" title="Сначала">↺</button>
+<button id="cycle" aria-pressed="false" aria-label="По кругу" title="По кругу">Повтор</button>
+<button id="slow" aria-label="Изменить скорость" title="Изменить скорость">1×</button>
+<button id="hide" aria-label="Остановить и закрыть">×</button>
+</div></div><div id="status" class="sr" aria-live="polite"></div>
+<template id="art"><img alt="Базыч в треуголке распахивает дверь мастерской. Коралловый Базье встречает гостя на стопке книг." src="./assets/images/art.png"></template>
+<template id="king"><img alt="Базыч с лупой ищет пропавший звук. Перед Базье два кубика с буквами." src="./assets/images/king.png"></template>
+<template id="sage"><img alt="Базыч в зелёном камзоле испытывает камертон. Базье наблюдает за ним." src="./assets/images/sage.png"></template>
+<template id="rain"><img alt="Базыч и Базье прислушиваются к дождю за окном." src="./assets/images/rain.png"></template>
+<template id="board"><img alt="Базыч у школьной доски. Базье ждёт Вашего ответа." src="./assets/images/board.png"></template>
+<template id="refs"><h2>Что ещё можно услышать</h2>
+<p>Попробуйте произнести одно и то же приветствие дважды. Сначала Вы открываете дверь знакомому. Во второй раз за дверью стоит человек, которого Вы никак не ожидали встретить. Где голос задержался дольше? Если захотите проверить свою догадку, начните с первой ссылки. Для перехода по ссылкам нужен интернет. Все шесть занятий можно пройти без них.</p>
+<h3>Занятие 1 · Два слога и одно удивление</h3>
+<p>В статье <a href="https://www.duden.de/rechtschreibung/hallo" target="_blank" rel="noopener noreferrer">Duden о слове <span lang="de">hallo</span></a> сравните значения 3 и 2. При дружеском приветствии чаще выделяют первый слог. При радостном удивлении часто звучит длинное ударное «о» в конце. Одного ударения мало, чтобы точно угадать, что чувствует человек.</p>
+<p>У слова <a href="https://www.duden.de/rechtschreibung/Mama" target="_blank" rel="noopener noreferrer" lang="de">Mama</a> в Duden тоже есть два варианта. Ударение на втором слоге словарь помечает как устаревающее и возвышенное. В обычном разговоре ориентируйтесь на первый слог.</p>
+<h3>Занятие 2 · Что видно в зеркале</h3>
+<p>Без голоса приготовьтесь произнести [m], затем [n]. Какое движение сразу заметит собеседник? Для [m] Вы смыкаете губы. Для [n] кончик языка касается бугорка за верхними зубами. Оба звука носовые. В этом легко убедиться, сверив <a href="https://grammis.ids-mannheim.de/terminologie/33" target="_blank" rel="noopener noreferrer">примеры Института немецкого языка</a> с <a href="https://www.phonetik.uni-muenchen.de/studium/skripten/Transkription/Transkription1/Material/ipa_consonants_by_session.pdf#page=4" target="_blank" rel="noopener noreferrer">таблицей Мюнхенского университета на с. 4</a>. Найдите оба знака в строке <span lang="en">Nasal</span> и сравните заголовки столбцов. <span lang="en">Bilabial</span> означает «обеими губами», <span lang="en">Alveolar</span> — «у бугорка за верхними зубами».</p>
+<h3>Занятие 3 · Зачем букве имя</h3>
+<p>В <a href="https://www.auer-verlag.de/media/ntx/auer/sample/08002DA1_Musterseite.pdf#page=2" target="_blank" rel="noopener noreferrer">таблице издательства Auer</a> найдите строки 13 и 14. В столбце <span lang="de">Buchstabiert</span> даны имена букв M и N. В соседнем столбце видны знакомые [m] и [n]. Теперь назовите по отдельности M и I, затем прочитайте слитно <span lang="de">mi</span>. Что исчезло в начале? Прислушайтесь к короткому гласному перед [m]. Он есть только в имени буквы.</p>
+<p>Для нашего слога мы специально выбрали долгий [iː]. В <a href="https://www.coli.uni-saarland.de/elaut/PDFs/eLAUT_Einzellautbeschreibung_Deutsch.pdf#page=3" target="_blank" rel="noopener noreferrer">пособии Саарского университета на с. 3</a> сравните первые два слова в верхней строке. В первом слове слева долгий звук [iː] записан двумя буквами <span lang="de">ie</span>. В слове справа стоит одна буква <span lang="de">i</span>. Здесь гласный короче и звучит иначе. Эту пару мы разберём позднее. Пока достаточно заметить, что по одному звуку бывает трудно восстановить написание.</p>
+
+<h3>Занятие 4 · Что делают губы и язык</h3>
+<p>В <a target="_blank" rel="noopener noreferrer" href="https://www.coli.uni-saarland.de/elaut/PDFs/eLAUT_Einzellautbeschreibung_Deutsch.pdf#page=3">таблице eLAUT, с. 3</a> найдите [oː] и [uː]. Сравните их с более открытыми краткими гласными. Долгота в учебных слогах задана специально.</p>
+<h3>Занятие 5 · Ударение и смысл</h3><p>В <a target="_blank" rel="noopener noreferrer" href="https://www.duden.de/rechtschreibung/hallo">статье Duden</a> сопоставьте значения 2 и 3. Посмотрите, где стоит знак ударения. В упражнении отвечайте по услышанному дублю. Синтез может отличаться интонацией от словарного образца.</p>
+<h3>Занятие 6 · Почему не всякая e звучит одинаково</h3>
+<p>Найдите безударный гласный в <a href="https://grammis.ids-mannheim.de/terminologie/237" target="_blank" rel="noopener noreferrer">описании Schwa в IDS</a>. В правилах письма проверьте <a href="https://grammis.ids-mannheim.de/rechtschreibung/6145" rel="noopener noreferrer" target="_blank">запись гласных</a> и <a href="https://grammis.ids-mannheim.de/rechtschreibung/6173" target="_blank" rel="noopener noreferrer">удвоение согласных букв</a>. Для сопоставления есть словарные статьи Duden о словах <a href="https://www.duden.de/rechtschreibung/Miete_Pacht" rel="noopener noreferrer" target="_blank">Miete</a>, <a href="https://www.duden.de/rechtschreibung/Mitte" target="_blank" rel="noopener noreferrer">Mitte</a>, <a href="https://www.duden.de/rechtschreibung/Tinte" rel="noopener noreferrer" target="_blank">Tinte</a> и <a href="https://www.duden.de/rechtschreibung/nie" target="_blank" rel="noopener noreferrer">nie</a>.</p>
+<h3>Введение и алфавит</h3>
+<p>Сравните четыре встречи на обложке с <a href="https://www.goethe.de/de/spr/kur/stu.html" rel="noopener noreferrer" target="_blank">описанием уровней Института Гёте</a>. Сюжет мастерской и задания этой книги придуманы для самостоятельной практики. Экзамен на уровень проходит отдельно.</p>
+<p>В <a href="https://grammis.ids-mannheim.de/rechtschreibung/6144" rel="noopener noreferrer" target="_blank">правилах немецкой орфографии</a> найдите прописные и строчные буквы. Попробуйте записать слово <span lang="de">Straße</span> заглавными. Вернитесь в алфавит к букве ß и проверьте, какие варианты у Вас есть.</p>
+<p>В словаре Duden у слова <a href="https://www.duden.de/rechtschreibung/Xylofon" target="_blank" rel="noopener noreferrer" lang="de">Xylofon</a> посмотрите, каким ещё способом можно записать звук [f]. В справочнике книги дан вариант <span lang="de">Xylophon</span>.</p>
+<p>Дополнительное чтение о звучании языка и произношении — <a href="https://www.goethe.de/prj/dlp/de/magazin-sprache/21285442.html" target="_blank" rel="noopener noreferrer">материал Института Гёте</a>. За первый месяц полезно вернуться к своим первым репликам. Оцените, где Вам стало легче понять вопрос и вовремя ответить.</p>
+<h3>На что опирается программа</h3>
+<p>Если Вам хочется узнать, как выбирали материал, начните с одной интересующей Вас темы. Чтобы пройти занятия, покупать пособия не потребуется.</p>
+<ul>
+<li><b>Первая беседа.</b> Для сверки порядка тем на A1 в плане курса выбраны <a href="https://shop.hueber.de/media/hueber_dateien/Internet_Inhaltsverz/Red1/9783195017916_Inhalt.pdf" target="_blank" rel="noopener noreferrer">Momente A1</a> и <a href="https://www.klett-sprachen.de/t-1/9783126071567" target="_blank" rel="noopener noreferrer">Netzwerk neu A1</a>. В нашей книге к обмену приветствиями добавлен подробный разбор чтения для тех, кто впервые видит латинские буквы.</li>
+<li><b>Звук и ритм.</b> В пособии <a href="https://www.goethe.de/resources/files/pdf354/gi_lauter_bitte-v2.pdf#page=38" target="_blank" rel="noopener noreferrer">Laute(r) bitte!</a> посмотрите упражнения на с. 38–44. Для интонации можно обратиться к <a href="https://grammis.ids-mannheim.de/systematische-grammatik/1328" target="_blank" rel="noopener noreferrer">описанию интонационных моделей</a>. Вернитесь к реплике <span lang="de">Mama?</span> и попробуйте выразить удивление, затем сомнение.</li>
+<li><b>Путь к B2.</b> В <a href="https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4" target="_blank" rel="noopener noreferrer">дополнительном томе CEFR</a> отправные точки для авторов — с. 72, 92 и 134. Они помогают раздельно рассматривать участие в разговоре, передачу смысла и произношение. Для знакомства с более сложными темами в плане курса указаны <a href="https://shop.hueber.de/media/hueber_dateien/Internet_Inhaltsverz/Red1/9783193012074_Inhalt.pdf" target="_blank" rel="noopener noreferrer">Sicher! aktuell B2</a> и <a href="https://www.klett-sprachen.de/aspekte-neu-b2/t-1/9783126050258" target="_blank" rel="noopener noreferrer">Aspekte neu B2</a>.</li>
+</ul>
+<p>Все сцены в мастерской, ответы и упражнения подготовлены для этого учебника. Внешние словари и пособия позволяют сверять правила. Синтетическую речь в книге они не проверяют.</p>
+</template>
+<noscript>Книга работает в браузере с включённым JavaScript. Интернет для занятий не нужен.</noscript>
+<script src="./scripts/audio-data.js"></script>
+<script src="./scripts/mouth.js"></script><script src="./scripts/sprache.js"></script>
+<script src="./scripts/lessons.js"></script>
+<script src="./scripts/app.js"></script><script src="./scripts/pwa.js"></script></body></html>

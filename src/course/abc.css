@@ -1,0 +1,67 @@
+#deAlphabet {margin-top:1.3em}
+#deAlphabet .abcGrid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:1.35em 0 .5em}
+#deAlphabet .abcGrid button,#deAlphabet .abcPad button {border-radius:8px;border:1px solid var(--line);justify-content:center;background:var(--white);color:var(--ink);padding:7px 0;font:1.38rem/1.3 var(--serif);min-height:48px;white-space:nowrap}
+#deAlphabet .abcGrid button:nth-child(n+27) {color:var(--good);background:var(--pale)}
+#deAlphabet .abcGrid button i {display:none}
+#deAlphabet .abcGrid button:hover,#deAlphabet .abcPad button:hover {border-color:var(--wine);background:var(--tint)}
+#deAlphabet .abcGrid button[aria-pressed=true] {background:var(--wine);border-color:var(--wine);color:var(--paper)}
+#deAlphabet button:focus-visible {outline:3px solid var(--good);outline-offset:1px}
+#deAlphabet .abcGrid button.playing {box-shadow:inset 0 -4px var(--gold)}
+#deAlphabet .abcTip {margin:10px 0 18px}
+#deAlphabet .abcCard {padding:clamp(15px,3vw,24px);border:1px solid var(--line);background:var(--white);border-radius:12px}
+#deAlphabet .abcHead {display:flex;gap:8px 22px;align-items:center;flex-wrap:wrap;line-height:1.38}
+#deAlphabet .abcHead>div {flex:1 1 170px}
+#deAlphabet .abcLetter {font:3.5rem/1.15 var(--serif);color:var(--wine)}
+#deAlphabet .abcWord {font:1.85rem/1.3 var(--serif)}
+#deAlphabet .abcWord strong {font-weight:400;text-decoration:underline;text-underline-offset:.1em;text-decoration-thickness:.09em;color:var(--wine)}
+#deAlphabet .abcRu {color:var(--muted);font-size:.95rem}
+#deAlphabet .abcIPA {border-top:1px solid var(--line);padding-top:14px;font-size:.95rem}
+#deAlphabet .abcIPA b {font:1.13rem/1.4 Arial,sans-serif;color:var(--good)}
+#deAlphabet .abcCheckbox {display:inline-flex;align-items:center;gap:.7em;min-height:44px;cursor:pointer;font-size:.92rem;margin-top:.5em}
+#deAlphabet input[type=checkbox] {width:1.24rem;height:1.24rem;accent-color:var(--wine);cursor:pointer;margin:0;flex:none}
+#deAlphabet .abcPlay,#deAlphabet .abcAnswers {display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:16px 0}
+#deAlphabet .abcPlay:last-child {margin-bottom:0}
+#deAlphabet .abcPlay button {max-width:100%}
+#deAlphabet .abcGroup {display:flex;align-items:center;flex-wrap:wrap;gap:7px;justify-content:space-between;border-top:1px solid var(--line);padding:13px 0}
+#deAlphabet .abcGroup>span {font:1.22rem var(--serif)}
+#deAlphabet .abcGroup .abcPlay {margin:0}
+#deAlphabet .abcPad {display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:12px}
+#deAlphabet .abcPad button {min-height:44px;font:1.1rem Inter,Arial,sans-serif}
+#deAlphabet .abcPad button:nth-child(n+27) {color:var(--good);background:var(--pale)}
+#deAlphabet .abcOwn {margin-top:12px}
+#deAlphabet .abcQuiz {padding:clamp(16px,3vw,24px);margin:28px 0;border-top:2px solid var(--good);background:var(--tint)}
+#deAlphabet .abcQuiz h2 {font-size:1.7rem;margin-top:0}
+#deAlphabet .abcAnswers button {flex:1 1 54px;font:1.32rem var(--serif);padding:12px 4px;background:var(--white);text-align:center;white-space:nowrap}
+#deAlphabet .abcAnswers button:hover:not(:disabled) {background:var(--pale);color:var(--good);border-color:var(--good)}
+#deAlphabet .abcReply:not(:empty) {font-size:.95rem;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:600px){
+ #deAlphabet .abcPad {grid-template-columns:repeat(7,minmax(0,1fr))}
+ #deAlphabet .abcGrid {gap:4px}
+ #deAlphabet .abcGrid button {font-size:1.14rem;min-height:46px}
+ #deAlphabet .abcLetter {font-size:2.7rem}
+ #deAlphabet .abcWord {font-size:1.56rem}
+ #deAlphabet .abcPlay {gap:8px}
+ #deAlphabet .abcPlay .listen {padding:7px 10px 7px 8px;font-size:.9rem;gap:7px}
+ #deAlphabet .abcGroup .abcPlay {margin-top:4px}
+}
+@media(max-width:370px){
+ #deAlphabet .abcGrid button {font-size:1.01rem}
+ #deAlphabet .abcPad {grid-template-columns:repeat(6,minmax(0,1fr))}
+ #deAlphabet .abcHead {gap:6px 14px}
+ #deAlphabet .abcPlay .listen {font-size:.86rem}
+}
+@media print {
+ #deAlphabet .abcGrid,#deAlphabet .abcTip,#deAlphabet .abcPlay,#deAlphabet .abcQuiz,#deAlphabet details,#deAlphabet .abcCheckbox {display:none!important}
+ #deAlphabet .abcCard,#deAlphabet .abcCard[hidden],#deAlphabet .abcIPA[hidden],#deAlphabet #abcExplain[hidden] {display:block!important;background:white;color:black}
+ #deAlphabet .abcCard {border:0;border-top:1px solid #999;border-radius:0;padding:10pt 0;font-size:10pt;line-height:1.45;break-inside:avoid}
+ #deAlphabet .abcCard * {color:black!important}
+ #deAlphabet .abcLetter,#deAlphabet .abcWord {font-size:15pt}
+ #deAlphabet .abcIPA {padding:0;border:0;margin:2px 0;font-size:10pt}
+}
+
+
+/* Поля в трёх свободных упражнениях */
+.abcCheck,.check13{margin:14px 0}
+.abcCheck label,.check13 label{display:block;font-weight:600}
+input.drillInput{display:block;width:100%;box-sizing:border-box;color:var(--ink);background:var(--paper);font-size:1rem;margin:6px 0 12px;padding:10px;border:1px solid var(--muted);border-radius:8px}
+#deAlphabet .abcAnswers button[aria-pressed=true]{color:var(--paper);background:var(--wine)}
