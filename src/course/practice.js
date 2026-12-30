@@ -40,12 +40,23 @@ function showTask(root,bring=false){
  const tag=hasSound(t)?'На слух':t.model?'Самопроверка':t.kind?'Самостоятельно':'Проверка гипотезы'
  const sub=st.done?'Разобрано':get('draft.'+k)?'Черновик':st.repeat?'Повтор':'В работе'
  root.id='exercise-'+k
+ if(k==='e107'&&!st.done&&!get('draft.e107')&&!state('e401')?.done&&!root.dataset.uncover){
+  root.innerHTML='<h3 tabindex="-1">Другая встреча</h3><p>Сначала попробуйте попрощаться в задании выше. Среди вариантов следующего вопроса есть подсказка к нему.</p>'+btn('data-uncover','Открыть второй вопрос отдельно','outline')
+  root.querySelector('[data-uncover]').onclick=ev=>{ev.stopPropagation();root.dataset.uncover='1';showTask(root,true)}
+  return
+ }
  root.innerHTML=`<div class="tag">${tag} · №${i} из ${items.length} <span class="state14">${sub}</span></div>
  <h3 tabindex="-1">${esc(t.title)}</h3>
  ${num>1?'<p class="fine">Запись '+(n+1)+' из '+num+'</p>':''}
  ${hasSound(t)?s(u?.t||t.sound||t.model,'Слушать',key)+'<p class="heard fine" role="status">'+(st.done?'':heard?'Запись уже прозвучала. Можно ответить.':'Сначала дослушайте запись до конца.')+'</p>':''}
  <div class="answer14"></div>`
- if(st.done)showResult14(root,t,st,u)
+ if(st.done){
+  showResult14(root,t,st,u)
+  if(k==='e401'){
+   const next=main.querySelector('[data-test="e107"]')
+   if(next?.querySelector('[data-uncover]'))showTask(next)
+  }
+ }
  else if(unlocked)revealInput(root)
  if(bring)focus(root.querySelector('.result')||root.querySelector('.listen, input, textarea, button:not(:disabled)'))
 }
@@ -67,7 +78,11 @@ function showResult14(root,t,st,u){
   if(!ok)html+=btn('data-retry','Попробовать ещё раз','primary')
  }
  if(n+1<(t.units?.length||1))html+=btn('data-more','Следующая запись →','primary')
- else html+=btn('data-reset','Повторить для тренировки','outline')
+ else if((t.units?.length||1)>1||t.model||!html.includes('data-retry'))html+=btn('data-reset','Повторить для тренировки','outline')
+ else {
+  root.querySelector('.state14').textContent=st.help?'С помощью':'Нужна поправка'
+  if(!st.repeat)html+='<p class="fine">Первая попытка сохранена. Можно исправить ответ.</p>'
+ }
  if(st.repeat)html+='<p class="fine">Знакомое задание. Первая попытка сохранена.</p>'
  root.querySelector('.answer14').innerHTML=html
 }
@@ -211,13 +226,13 @@ function handleTask(root,b){
   if(t.kind==='write'&&!writtenCorrect(t,text)){
    const compact=text.replace(/[\s,·.\-–—]+/gu,'')
    if(!compact)return invalid('Добавьте сам ответ. Разделители не считаются попыткой.')
-   const needed={e402:3,e403:3,e404:3,e205:2,e206:2,e207:2,e208:4,e229:2,e234:2,e235:2,e238:2,e239:2}[k]
+   const needed={e403:3,e404:3,e205:2,e206:2,e207:2,e208:4,e229:2,e234:2,e235:2,e238:2,e239:2}[k]
    if(needed){
     const num=/^[0-9]+$/.test(compact)
     const count=num?compact.length:[229,238,239].includes(+k.slice(1))?text.trim().split(/[\s,·.\-–—]+/u).filter(Boolean).length:Math.floor(compact.length/2)
     if(count<needed)return invalid('Ответ пока неполный. Нужно частей — '+needed+'. Закончите ряд и проверьте ещё раз.')
    }
-   if(['e202','e212','e237','e225','e226'].includes(k)&&compact.length===1)return invalid('Нужно две буквы. Добавьте вторую и повторите проверку.')
+   if(['e202','e237','e226'].includes(k)&&compact.length===1)return invalid('Нужно две буквы. Добавьте вторую и повторите проверку.')
   }
   if(t.opts){
    i=t.opts.findIndex(o=>textValue(o)===textValue(text))
@@ -225,6 +240,11 @@ function handleTask(root,b){
     const simplify=v=>textValue(v).toLocaleLowerCase('de').replace(/[.!?]+$/u,'')
     const match=t.opts.map((o,j)=>simplify(o)===simplify(text)?j:-1).filter(x=>x>=0)
     if(match.length===1)i=match[0]
+   }
+   if(i<0&&['e15','e26','e31','e33'].includes(k)){
+    const seq=v=>textValue(v).toLowerCase().match(/^([mn][ai])(?:\s*[·\-–—]\s*|\s*)([mn][ai])$/u)?.slice(1).join('')
+    const pair=seq(text)
+    if(pair)i=t.opts.findIndex(o=>seq(o)===pair)
    }
    if(i<0)return invalid('Укажите один из вариантов целиком. Можно нажать на него.')
   }

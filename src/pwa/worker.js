@@ -8,7 +8,14 @@ async function digest(data){
  return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('')
 }
 function mime(key){
- return key==='index.html'?'text/html; charset=utf-8':key==='manifest.webmanifest'?'application/manifest+json; charset=utf-8':'image/png'
+ if(key==='index.html')return 'text/html; charset=utf-8'
+ if(key==='manifest.webmanifest')return 'application/manifest+json; charset=utf-8'
+ if(key.endsWith('.js'))return 'text/javascript; charset=utf-8'
+ if(key.endsWith('.css'))return 'text/css; charset=utf-8'
+ if(key.endsWith('.json'))return 'application/json; charset=utf-8'
+ if(key.endsWith('.ttf'))return 'font/ttf'
+ if(key.endsWith('.mp3'))return 'audio/mpeg'
+ return 'image/png'
 }
 // Считываем тело один раз. Не копируем сжатие и длину сетевого ответа на уже распакованные данные.
 async function checked(key,res){
@@ -33,15 +40,24 @@ async function publish(type,extra={}){
 async function write(cache,key,r){
  try{await cache.put(url(key),r)}catch(e){throw Error(reason(e))}
 }
+// Bounded batches: finish every started operation before cleanup on failure.
+async function eachFile(action){
+ const keys=Object.keys(FILES)
+ for(let i=0;i<keys.length;i+=8){
+  const results=await Promise.allSettled(keys.slice(i,i+8).map(action))
+  const error=results.find(x=>x.status==='rejected')
+  if(error)throw error.reason
+ }
+}
 // Обновление собирается только под новым идентификатором. До успешной проверки всех файлов
 // действующая версия не трогается. Отложенный работник вступит в силу после закрытия окон.
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  try{
   const cache=await caches.open(NAME)
-  for(const key of Object.keys(FILES)){
+  await eachFile(async key=>{
    await write(cache,key,await online(key))
    await checked(key,await cache.match(url(key)))
-  }
+  })
   await publish('STAGED')
  }catch(e){
   await caches.delete(NAME).catch(()=>{})
@@ -82,7 +98,7 @@ let inFlight
 function checkAll(){
  if(!inFlight)inFlight=(async()=>{
   try{
-   for(const key of Object.keys(FILES))await read(key,true)
+   await eachFile(key=>read(key,true))
    return {ok:true,version:VERSION}
   }catch(e){return {ok:false,version:VERSION,reason:reason(e)}}
  })().finally(()=>{inFlight=null})
@@ -98,13 +114,31 @@ function unavailable(){
  <p>Если места мало, освободите его на устройстве. Не очищайте данные сайта — там хранится история занятий.</p>
  <a href="./">Повторить открытие</a></html>`,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})
 }
+async function audioRange(response,range){
+ const match=/^bytes=(\d*)-(\d*)$/i.exec(range.trim())
+ if(!match||(!match[1]&&!match[2]))return response
+ const bytes=await response.arrayBuffer(),size=bytes.byteLength
+ let start=0,end=size-1
+ if(!match[1]){
+  const suffix=Number(match[2])
+  if(!Number.isSafeInteger(suffix)||suffix<=0)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}})
+  start=Math.max(0,size-suffix)
+ }else{
+  start=Number(match[1])
+  if(match[2])end=Math.min(end,Number(match[2]))
+ }
+ if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||start>=size||end<start)
+  return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}})
+ return new Response(bytes.slice(start,end+1),{status:206,headers:{'Content-Type':'audio/mpeg','Content-Range':`bytes ${start}-${end}/${size}`,'Content-Length':String(end-start+1),'Accept-Ranges':'bytes','Cache-Control':'no-store'}})
+}
 self.addEventListener('fetch',event=>{
  const r=event.request,u=new URL(r.url)
  if(r.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return
  const key=u.pathname.slice(ROOT.pathname.length)||'index.html'
  if(!Object.hasOwn(FILES,key))return
- // Встроенные MP3 — часть проверяемого index.html, отдельных запросов к ним нет.
- event.respondWith(read(key).catch(async e=>{
+ // Serve checked audio bytes, including Range requests used by media elements.
+ event.respondWith(read(key).then(response=>key.endsWith('.mp3')&&r.headers.has('Range')
+   ?audioRange(response,r.headers.get('Range')):response).catch(async e=>{
   await publish('FAILED',{reason:reason(e)})
   if(key==='index.html')return unavailable()
   return new Response(null,{status:503})

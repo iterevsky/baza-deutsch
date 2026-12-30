@@ -73,11 +73,16 @@ function openExercise(k){
  while(d){d.open=true;d=d.parentElement.closest('details')}
  box.scrollIntoView({block:'start'});box.querySelector('h3')?.focus({preventScroll:true})
 }
+function draftLabel(t){
+ const l=lessonForTask(t.key),p=find(t.page)
+ const list=p?taskList(l):Object.values(tasks).filter(a=>!a.page&&recallMap[a.key]===l)
+ return (p?books[l].sub:'Повторение '+l)+' · №'+(list.indexOf(t)+1)+' · '+esc(p?.title||t.title)+'<small>Черновик · '+esc(get('draft.'+t.key).slice(0,48))+'</small>'
+}
 function workLog(){
  const drafts=Object.values(tasks).filter(t=>get('draft.'+t.key)&&!state(t.key)?.done)
  const log=logItems().filter(e=>['hint','ai','help','choice','spoken'].includes(e.type))
  const aids=log.filter(e=>['hint','ai','help'].includes(e.type))
- return `${drafts.length?'<h2>Продолжить ответ</h2>'+drafts.map(t=>exerciseBtn(t,books[lessonForTask(t.key)].sub+' · '+esc(get('draft.'+t.key).slice(0,48)))).join(''):''}
+ return `${drafts.length?'<h2>Продолжить ответ</h2>'+drafts.map(t=>exerciseBtn(t,draftLabel(t))).join(''):''}
  ${aside('Попытки и помощь · обращений за помощью — '+aids.length,log.length?log.reverse().map(e=>{
  const t=tasks[e.key],p=find(t.page)
  return `<div class="log"><b>${p?section14(p):'Повторение '+lessonForTask(e.key)} · ${({hint:'Подсказка Базье',ai:'Открыт вопрос для ИИ',help:'Разбор',spoken:'Самопроверка',choice:e.ok?'Верно':'Ошибка'})[e.type]}${e.aided?' с опорой':''}</b><p>${esc(t.title)}</p>${e.text?'<p>Ваш ответ — '+esc(e.text)+'</p>':''}<small>${new Date(e.time).toLocaleString('ru-RU')}${e.repeat?' · повтор':''}</small> ${exerciseBtn(t,'Вернуться')}</div>`
@@ -92,7 +97,7 @@ function startTour(){
  const isHome=current==='home'
  tourSteps=[
  ['nav [data-nav=toc]','Найти тему','В «Учиться» есть поиск по слову и оглавление. Можно посмотреть любой раздел, сохранив закладку.'],
- [isHome?'.cover .primary':find(current)?'.btm .primary':'main [data-page]',isHome?'Открыть книгу':'Продолжить чтение',isHome?'Зелёная кнопка откроет введение или вернёт Вас к месту остановки. Дальше читайте по одной странице.':'Переход ведёт к следующей странице или к закладке. Чтение Вы отмечаете сами.'],
+ [isHome?'.cover .primary':find(current)?'.btm .primary':'main [data-page]',isHome?'Открыть книгу':preview?'Выбрать эту страницу':'Продолжить чтение',isHome?'Эта кнопка откроет введение или вернёт Вас к месту остановки. Дальше читайте по одной странице.':preview?'Нажмите «Учиться отсюда», чтобы выйти из просмотра и работать с заданиями. Пока Вы только знакомитесь с книгой, закладка сохранится.':'Переход ведёт к следующей странице или к закладке. Чтение Вы отмечаете сами.'],
  [isHome?'.homeSound .listen':'main .listen','Послушать и повторить','Треугольник включает звук. Ответ на слух доступен после конца записи.'],
  ['nav [data-nav=practice]','Открыть практику','Выберите занятие и задание. Введите ответ и нажмите «Проверить». Для свободной речи сравните свою попытку с образцом.'],
  ['nav [data-nav=diary]','Вернуться к работе','Здесь Вы найдёте черновики, историю помощи, повторения, копию и сброс. Экскурсию можно снова открыть через «?».']

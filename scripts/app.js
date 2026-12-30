@@ -280,7 +280,7 @@ document.addEventListener('keydown',e=>{
 const rows13={
  C:['Привет!','Доброе утро.','Привет!','Добрый день.','Добрый вечер.','Привет, мама!','Мама?','Да?','Ну как дела?','Хорошо, спасибо.','А у тебя?','Очень хорошо, спасибо.','Заходи.','Хорошо, что ты здесь.','Простите, что Вы сказали?','Ещё раз, пожалуйста.','Чуть медленнее, пожалуйста.','Большое спасибо.','С удовольствием. Здесь можно ответить так на благодарность.','Пока.','До встречи. Ещё увидимся сегодня.','До завтра!','Да, до завтра.','До свидания.'],
  E:['Добро пожаловать в мастерскую.','Дверь открыта.','Заходите же.','Слышите?','На улице дождь.','Внутри тепло.','На столе лежит книга.','Хотите её увидеть?','Вот первая страница.','Одно слово Вы уже знаете.','Мама?','Всего четыре буквы.','И два слога.','Прислушайтесь ещё раз.','Мама?','Теперь Ваша очередь.','Замечательно.','На сегодня хватит.','До завтра!','Уже предвкушаю нашу встречу.'],
- G:['Доброе утро! Как хорошо, что Вы здесь.','Как у Вас сегодня дела?','Хотите кофе или предпочитаете чай?','Вот Ваше место.','Сейчас начнём.','Взгляните в окно.','Видите маленький сад внизу?','На скамейке лежит красная книга.','А прямо посередине книги сидит кошка.','Она, конечно, не читает. Она спит.','Перерыв закончился.','Откройте, пожалуйста, книгу.','Рассмотрите первый рисунок.','Что Вы видите?','Дверь, окно и стол.','На сегодня всё.','Большое спасибо за участие.','У Вас завтра снова будет время?','Встречаемся в десять у мастерской.','Хорошего Вам вечера!']
+ G:['Доброе утро! Как хорошо, что Вы здесь.','Как у Вас сегодня дела?','Хотите кофе или предпочитаете чай?','Вот Ваше место.','Сейчас начнём.','Взгляните в окно.','Видите маленький сад внизу?','На скамейке лежит красная книга.','А прямо посередине книги сидит кошка.','Она, конечно, не читает. Она спит.','Перерыв закончился.','Откройте, пожалуйста, книгу.','Рассмотрите первый рисунок.','Что Вы видите?','Дверь, окно и стол.','На сегодня всё.','Большое спасибо за участие.','У Вас завтра снова будет время?','Встречаемся в десять перед мастерской.','Хорошего Вам вечера!']
 }
 function voiceRow(group,a,b){
  const keys=Array.from({length:b-a+1},(_,i)=>group+String(i+a).padStart(2,'0'))
@@ -298,11 +298,11 @@ function conversation13(){
 }
 function stories(){
  const data=[
- ['story','В мастерской','Сколько раз рассказчик произносит знакомое слово «мама»? Что лежит на столе?','Дважды. На столе книга. После второго вопроса рассказчик передаёт слово Вам. Попробуйте вовремя произнести Mama.','E',1,20],
- ['scene1','Утро','Что на выбор предлагают гостю?','Кофе или чай. Если хотите чай, скажите '+de('Tee, bitte.')+' — «Чай, пожалуйста».','G',1,5],
- ['scene2','Книга в саду','Кто устроился на книге? Что происходит в конце?','Кошка. Она спит прямо на книге. Найдите в записи слово '+de('Katze')+' и послушайте его отдельно в алфавите под буквой K.','G',6,10],
- ['scene3','После перерыва','О чём просят сразу после перерыва? Какие три предмета изображены на рисунке?','Открыть книгу. На первом рисунке дверь, окно и стол. Услышали знакомое '+de('Tür')+'?','G',11,15],
- ['scene4','Планы на завтра','На какое время назначена встреча и где?','В десять перед мастерской. '+de('Um zehn')+' указывает время, а '+de('vor der Werkstatt')+' — место перед мастерской.','G',16,20]]
+ ['story','В мастерской','Сколько раз рассказчик произносит знакомое слово «мама»?','Дважды. На столе книга. После второго вопроса рассказчик передаёт слово Вам. Попробуйте вовремя произнести Mama.','E',1,20],
+ ['scene1','Утро','Прислушайтесь к вопросу о напитках. Удалось ли узнать хотя бы слово, похожее на русское «кофе»?','Гостю предлагают '+de('Kaffee')+' — кофе или '+de('Tee')+' — чай. Включите третий вопрос ещё раз. Если хотите чай, скажите '+de('Tee, bitte.')+' — «Чай, пожалуйста».','G',1,5],
+ ['scene2','Книга в саду','Послушайте сначала одно слово. Затем сосчитайте, сколько раз оно звучит в рассказе.</p>'+sounds(['word_B','Слово для поиска'])+'<p>Отмечайте каждое совпадение пальцем.','Дважды звучит '+de('Buch')+' — книга. А кто на ней устроился? Кошка. Она спит прямо на книге. Найдите в записи слово '+de('Katze')+' и послушайте его отдельно в алфавите под буквой K.','G',6,10],
+ ['scene3','После перерыва','Вспомните второе слово знакомого переспроса Wie bitte? Хлопните один раз, когда услышите знакомое bitte. Что просят сделать, узнайте из разбора.','Во второй фразе '+de('Bitte schlagen Sie das Buch auf.')+' просят открыть книгу. На первом рисунке дверь, окно и стол. Услышали знакомое '+de('Tür')+'?','G',11,15],
+ ['scene4','Планы на завтра','Вспомните, как прощались у мастерской до завтра. Слышите ли знакомое слово о завтрашнем дне?','Базье услышал знакомое слово в вопросе '+de('Haben Sie morgen wieder Zeit?')+' — «У Вас завтра снова будет время?» Вслушайтесь в два фрагмента следующей фразы. '+de('Um zehn')+' значит «в десять», а '+de('vor der Werkstatt')+' — «перед мастерской». Включите четвёртую реплику ещё раз. Когда услышите время, коснитесь стола один раз, когда место — дважды.','G',16,20]]
  return `<p class="lead">Пять коротких историй об одном дне. Для начала поймайте на слух хотя бы одну деталь.</p><p>Прочтите вопрос под заголовком. Включите «Слушать целиком» в нужной истории и ответьте по-русски. Затем откройте текст и выберите одну фразу для подражания. В паузе повторите её в голос, сохраняя ритм.</p>
  ${sounds([data.map(x=>x[0]),'Пять историй подряд'])}
  ${data.map(([track,t,q,r,g,a,b],i)=>`<section class="story13"><div class="tag">История 0${i+1} · ${Math.round(info[track].seconds)} с</div><h2>${t}</h2><p>${q}</p>${free14('story'+i,track,'Слушать целиком','<p>'+r+'</p>'+aside('По фразам с переводом',voiceRow(g,a,b)))}</section>`).join('')}
@@ -325,38 +325,42 @@ function drill(){
 let trial13
 function new13(index=0){
  const board=!!$('[data-board]')
- let rows=board?['M','N'].flatMap(letter=>shuffled(['letters','together']).map(k=>({k,letter}))):shuffled(families13[index][1]).map(n=>({k:'r'+n}))
- trial13={board,index,rows,n:0,score:0};show13()
+ const extra=$('#lab13[data-warmup]')?'warmup':$('#lab13[data-pair6]')?'pair6':''
+ const rows=extra?shuffled(extra==='warmup'?['mo','mu']:['testMitteMiete','testMieteMitte']).map(k=>({k})):board?['M','N'].flatMap(letter=>shuffled(['letters','together']).map(k=>({k,letter}))):shuffled(families13[index][1]).map(n=>({k:'r'+n}))
+ trial13={board,extra,index,rows,n:0,score:0};show13()
 }
 function show13(){
  const root=$('#lab13'),t=trial13
  if(!root||!t)return
  stop()
+ if(t.extra&&preview){root.innerHTML='<p class="fine">Для разминки выберите «Учиться отсюда».</p>';return}
  if(t.board&&preview){root.innerHTML='<p class="fine">Чтобы услышать просьбы в случайном порядке и ответить, выберите «Учиться отсюда».</p>';return}
  $$('[data-family]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.family)===t.index)))
  if(t.n>=t.rows.length){
-  root.innerHTML=`<div class="action"><h3 tabindex="-1">Ряд пройден</h3><p>Верных ответов с первой попытки — ${t.score} из ${t.rows.length}. ${t.board?'Вы проверили, как поняли просьбу. Произношение оцените по образцу.':'Попробуйте ещё раз или выберите другой ряд.'}</p>${btn('data-fresh13','Перемешать и повторить','outline')}</div>`
+  const outcome=t.extra==='warmup'?(t.score===t.rows.length?'Теперь послушайте пары. Если слоги по одному узнаются, а в паре меняются местами, отмечайте пальцем первый и второй слоги по очереди.':'Ещё раз сравните гласные по одному перед диктантом.'):t.extra==='pair6'?'На первой и второй записях слова шли в разном порядке. Следите за первым гласным каждого слова.':''
+  root.innerHTML=`<div class="action"><h3 tabindex="-1">${t.extra?'Разминка закончена':'Ряд пройден'}</h3><p>Верных ответов с первой попытки — ${t.score} из ${t.rows.length}. ${t.extra?outcome+' Результат в журнал не записывается.':t.board?'Вы проверили, как поняли просьбу. Произношение оцените по образцу.':'Попробуйте ещё раз или выберите другой ряд.'}</p>${btn('data-fresh13','Перемешать и повторить','outline')}</div>`
   focus(root.querySelector('h3'));return
  }
  const u=t.rows[t.n],correct=t.board?(u.k==='letters'?'Назвать буквы':'Слить в слог'):info[u.k].label
  if(t.board) $('.chalk').textContent=u.letter+' I'
- const options=t.board?['Назвать буквы','Слить в слог']:shuffled([correct,...shuffled(families13[t.index][1].filter(n=>'r'+n!==u.k)).slice(0,3).map(n=>info['r'+n].label)])
+ const options=t.extra?shuffled(t.rows.map(r=>info[r.k].label)):t.board?['Назвать буквы','Слить в слог']:shuffled([correct,...shuffled(families13[t.index][1].filter(n=>'r'+n!==u.k)).slice(0,3).map(n=>info['r'+n].label)])
  Object.assign(t,{options,correct,heard:false,replied:false})
  root.innerHTML=`<div class="resultBox"><div class="tag">Проба ${t.n+1} из ${t.rows.length}</div>
- <h3>${t.board?'Как прочитать <span lang="de">'+u.letter+' I</span>?':'Какой вариант прозвучал?'}</h3>
+ <h3>${t.extra==='warmup'?'Какой слог прозвучал?':t.extra==='pair6'?'В каком порядке прозвучали слова?':t.board?'Как прочитать <span lang="de">'+u.letter+' I</span>?':'Какой вариант прозвучал?'}</h3>
  ${s(u.k,t.board?'Слушать просьбу':'Слушать','drill.0')}
  <p class="fine" id="ready13" role="status">Дослушайте до конца.</p>
- <div hidden class="row options13">${options.map((v,i)=>btn('data-choice13="'+i+'" disabled',v,'outline')).join('')}</div>
+ <div hidden class="row options13"></div>
  <div class="check13" hidden><label>Ваш ответ<input class="drillInput" maxlength="50" autocomplete="off" spellcheck="false" disabled></label>
  ${btn('data-verify13 disabled','Проверить','primary')}</div><div id="response13" role="status"></div></div>`
 }
 function labHeard(track){
  const t=trial13
  if(!t||t.rows[t.n]?.k!==track||t.replied||!$('#ready13'))return
+ if(!t.heard)$('.options13').innerHTML=t.options.map((v,i)=>btn('data-choice13="'+i+'"',v,'outline')).join('')
  t.heard=true;$('.options13').hidden=false
  $('.check13').hidden=false
  $$('[data-choice13],.check13 input,[data-verify13]').forEach(b=>b.disabled=false)
- $('#ready13').textContent=t.board?'Скажите вслух. Введите действие или выберите кнопку и проверьте ответ.':'Введите услышанное или выберите кнопку, затем нажмите «Проверить». Слоги можно разделить пробелом.'
+ $('#ready13').textContent=t.extra==='warmup'?'Впишите слог целиком или выберите его на карточке. Нажмите «Проверить».':t.extra==='pair6'?'Введите оба слова через пробел или выберите пару. Нажмите «Проверить».':t.board?'Скажите вслух. Введите действие или выберите кнопку и проверьте ответ.':'Введите услышанное или выберите кнопку, затем нажмите «Проверить». Слоги можно разделить пробелом.'
 }
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('#main button')
@@ -390,12 +394,18 @@ document.addEventListener('click',ev=>{
  $$('[data-choice13],.check13 input,[data-verify13]').forEach(x=>x.disabled=true)
  $('#ready13').textContent='Ваш ответ — '+answer+'.'
  const sample=t.board?(u.k==='letters'?u.letter+'I':u.letter.toLowerCase()+'i'):u.k
- const tip=t.board?(u.k==='letters'?'В конце прозвучало einzeln. Названия букв звучат по очереди.':'Слово zusammen приглашает произнести один слог. Начните сразу с согласного.'):families13[t.index][2]
+ const tip=t.extra==='warmup'
+  ? (u.k==='mo'?'После [m] слышен долгий [oː]. Сравните с [uː] в mu. У [oː] просвет между губами обычно шире.':'После [m] слышен долгий [uː]. Сравните с [oː] в mo. Для [uː] приподнимите заднюю часть языка и чуть сузьте просвет между губами.')
+  :t.extra==='pair6'
+  ? (u.k==='testMitteMiete'?'До [t] в первом слове слышен короткий [ɪ] — Mitte. Во втором до [t] звучит долгий [iː] — Miete.':'До [t] в первом слове слышен долгий [iː] — Miete. Во втором до [t] звучит короткий [ɪ] — Mitte.')
+  :t.board?(u.k==='letters'?'В конце прозвучало einzeln. Названия букв звучат по очереди.':'Слово zusammen приглашает произнести один слог. Начните сразу с согласного.'):families13[t.index][2]
  $('#response13').innerHTML=`<div class="note"><b>${ok?'Верно.':'Пока неверно. Правильный ответ —'} ${t.correct}.</b><p>${tip}</p>${sounds([sample,'Образец · '+info[sample].label])}${ok?'':btn('data-retry13','Попробовать ещё раз','outline')}${btn('data-next13',t.n+1<t.rows.length?'Дальше →':'К результату','primary')}</div>`
  $('#response13').tabIndex=-1;focus($('#response13'))
 })
 function normal13(value){
  const v=textValue(value).toLowerCase()
+ if(trial13.extra==='pair6')return v.replace(/\s*·\s*/g,' ').replace(/\s+/g,' ')
+ if(trial13.extra==='warmup')return v
  return trial13.board?v:v.replace(/[ ·-]/g,'')
 }
 document.addEventListener('input',e=>{
@@ -668,12 +678,16 @@ $('#pause').onclick=()=>{
  if(pl.next){pl.i=(pl.i+1)%pl.tracks.length;pl.next=false;clip();return}
  if(a.paused){a.play().catch(()=>stop());togglePlay(true)}else{a.pause();togglePlay(false)}
 }
-$('#hide').onclick=()=>stop()
+$('#hide').onclick=()=>{
+ const origin=pl?.b
+ stop()
+ focus(origin?.isConnected&&origin.getClientRects().length?origin:main.querySelector('h1'))
+}
 $('#restart').onclick=()=>{if(pl)play(pl.b)}
 $('#cycle').onclick=()=>{loop=!loop;$('#cycle').setAttribute('aria-pressed',String(loop));if(loop&&pl?.ended)play(pl.b)}
 $('#slow').onclick=()=>{pace=pace===1?.8:pace===.8?.65:1;$('#slow').textContent=String(pace).replace('.',',')+'×';if(pl?.audio)pl.audio.playbackRate=pace}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!tour.open)snap();if(pl?.blind)stop()}})
-function focus(el){if(!el)return;el.focus({preventScroll:true});let r=el.getBoundingClientRect();if(r.top<76||r.bottom>innerHeight-116)el.scrollIntoView({block:'center'})}
+function focus(el){if(!el)return;el.focus({preventScroll:true});let r=el.getBoundingClientRect();if(r.top<Math.max(76,$('header')?.getBoundingClientRect().bottom||0)||r.bottom>innerHeight-116)el.scrollIntoView({block:'center'})}
 function listened(blind,track){
  if(blind.startsWith('free.')){openFree(blind,track);return}
  if(blind==='drill.0'){labHeard(track);return}
@@ -699,6 +713,12 @@ function seqKnown(id,a){
  return Object.hasOwn(shelves,id)&&Array.isArray(a)&&a.every(x=>shelves[id].keys.includes(x))
 }
 function seqValid(id,a){return seqKnown(id,a)&&a.length<=seqSize(shelves[id])}
+function seqClue(id,arr){
+ if(id==='join')return arr[0]==='m'?'Первое движение верное. Два m оставляют губы сомкнутыми. Нажмите «Назад» и выберите вторую букву, при которой рот откроется.':'Сейчас рот открывается сразу. Очистите сборку и начните со звука, для которого губы должны сомкнуться.'
+ if(id==='swap')return arr[0]==='na'?'Первый слог верен. Нажмите «Назад» и выберите вторым слог, в начале которого встречаются губы.':'Начните с преграды у зубов. Очистите сборку, произнесите начало каждого слога и сравните положение языка.'
+ const i=shelves[id].goal.split(' ').findIndex((v,i)=>arr[i]!==v)
+ return ['Начните со слога ma.','Сохраните m первого слога и поменяйте только гласный.','Оставьте i второго слога и поменяйте только согласный.','Начало четвёртого слога то же, что у третьего. Верните гласный первого слога.'][i]+' Нажмите «Назад» столько раз, чтобы убрать слог №'+(i+1)+' и всё после него.'
+}
 function showSeq(root){
  const id=root.dataset.seq,v=shelves[id],key='seq'+id,arr=state(key)??[],size=seqSize(v)
  root.dataset.draft=JSON.stringify(arr)
@@ -707,7 +727,7 @@ function showSeq(root){
   return
  }
  let word=arr.join(v.goal.includes(' ')?' ':''),full=arr.length>=size
- root.innerHTML=`<div class="tag">Соберите по шагам</div><p>${v.desc}</p><output aria-live="polite" lang="de">${word||'…'}</output><div class="runs">${v.keys.map(k=>btn('data-pick="'+k+'" '+(full?'disabled':''),de(k),'outline')).join('')}${btn('data-undo '+(!arr.length?'disabled':''),'Назад')}${btn('data-empty','Очистить сборку')}</div>`+(full?(v.goal===word?`<div class="result yes" tabindex="-1"><b>Получилось.</b> Теперь произнесите в том же порядке.${sounds([id==='join'?word:arr,'Сверить на слух'])}</div>`:`<p tabindex="-1" class="result">${id==='join'?'Проверьте первое движение. Какая буква потребует сомкнуть губы?':id==='swap'?'Первый слог должен начинаться с [n]. Проверьте и второе начало.':'Сравните со следующим правилом. Начало ma, дальше меняются по очереди гласный, согласный и гласный. Найдите первое расхождение.'}</p>`):'')
+ root.innerHTML=`<div class="tag">Соберите по шагам</div><p>${v.desc}</p><output aria-live="polite" lang="de">${word||'…'}</output><div class="runs">${v.keys.map(k=>btn('data-pick="'+k+'" '+(full?'disabled':''),de(k),'outline')).join('')}${btn('data-undo '+(!arr.length?'disabled':''),'Назад')}${btn('data-empty','Очистить сборку')}</div>`+(full?(v.goal===word?`<div class="result yes" tabindex="-1"><b>Получилось.</b> Теперь произнесите в том же порядке.${sounds([id==='join'?word:arr,'Сверить на слух'])}</div>`:`<p tabindex="-1" class="result">${seqClue(id,arr)}</p>`):'')
 }
 function handleSeq(root,b){
  if(!exclusive&&!preview)return transact(()=>{if(root.isConnected&&b.isConnected)handleSeq(root,b)})
@@ -735,9 +755,9 @@ const tocLine=(l,pre=false)=>btn((pre?'data-look':'data-page')+'="p'+l+'0"',`<i>
 function home(){
  const p=bookmark(),started=!!(get('mark')||get('introMark')),next=due()
  return `<div class="cover">
- <div class="offer"><div class="stamp">Книга первая · Начало A1 · 1.4.2</div>
+ <div class="offer"><div class="stamp">Книга первая · Начало A1 · 1.4.3</div>
  <h1 tabindex="-1">Немецкий язык<br> <em>с нуля</em></h1>
- <p>Сначала Вы услышите <span lang="de">Hallo!</span> и ответите на приветствие. Затем разберётесь, почему буква <span lang="de">M</span> называется «эм», а слово <span lang="de">Mama</span> начинается без «э».</p>
+ <p>Сначала Вы услышите <span lang="de">Hallo!</span> и ответите на приветствие. Затем сравните, как называют букву <span lang="de">M</span> и как начинается слово <span lang="de">Mama</span>.</p>
  <p class="fine scope13">Введение и шесть занятий. Алфавит заранее знать не нужно. Цель всей программы — самостоятельная речь на уровне B2.</p>
  ${started?`<p class="where">${books[p.l].sub} · ${p.title}</p>`:''}
  <div class="row start14">${jump(p.id,(started?'Продолжить':'Начать самостоятельно')+' →','primary')}${btn('data-tour','Показать, как пользоваться','tourStart')}</div>
@@ -764,7 +784,7 @@ function home(){
  <section class="soundShelf"><div class="tag">Можно послушать уже сейчас</div><h2>За окнами мастерской</h2>
  <p>В саду на скамейке кто-то устроился на красной книге. Послушайте рассказ. Уловите хотя бы одно слово, которое хочется повторить.</p>
  <div class="row">${s('scene2','Книга в саду')}${nav('stories','Читать и слушать →')}</div></section>
- ${allLinks()}<div class="colophon"><span>БАЗА. Немецкий · 1.4.2 · Синтетическая речь · Начало A1</span>${resetLink()}</div></div>`
+ ${allLinks()}<div class="colophon"><span>БАЗА. Немецкий · 1.4.3 · Синтетическая речь · Начало A1</span>${resetLink()}</div></div>`
 }
 
 function due(){return [1,2,3,4,5,6].filter(l=>get('due'+l,Infinity)<=day()&&get('done'+l)&&!get('reviewed'+l))}
@@ -787,8 +807,8 @@ function renderPage(p){
  ${!preview?`<div id="readStatus">${markRead(p)}</div>`:''}
  ${!preview&&l&&last?endLesson(l):''}
  <div class="btm">${before?jump(before.id,'← Назад'):nav('home','← Обложка')}
- ${after?jump(after.id,(preview?'Просмотреть · '+after.title:!l&&last?'Начать первое занятие':last?books[after.l].sub:after.title)+' →','primary'):nav('diary','К итогам →','primary')}
- ${preview?(last&&after?btn('data-direct data-page="'+after.id+'"','Начать занятие '+after.l,'outline'):btn('data-adopt','Учиться отсюда','outline'))+nav('return','К закладке'):''}
+ ${after?jump(after.id,(preview?'Просмотреть · '+after.title:!l&&last?'Начать первое занятие':last?books[after.l].sub:after.title)+' →',preview?'outline':'primary'):nav('diary','К итогам →',preview?'outline':'primary')}
+ ${preview?btn('data-adopt','Учиться отсюда','primary')+(last&&after?btn('data-direct data-page="'+after.id+'"','Начать занятие '+after.l,'outline'):'')+nav('return','К закладке'):''}
  ${!l&&!preview&&get('mark')?btn('data-direct data-page="'+get('mark')+'"','Вернуться к занятию','outline'):''}</div>
  <p class="fine">${l?books[l].name+' · ':''}Если звук недоступен, можно продолжить чтение и позже вернуться к слуховым заданиям.</p>
  ${allLinks()}</article>`
@@ -798,8 +818,8 @@ function guide(){return `<div class="row">${btn('data-tour','Показать, �
 <button type="button" class="help142" data-pwa142><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span class="action142">Установка и доступ без сети</span></button><p><b>Учиться</b> открывает оглавление и поиск. Выберите раздел для просмотра, затем «Учиться отсюда». Внизу каждой страницы есть переход дальше.</p>
 <p><b>Практика</b> ведёт прямо к заданию. Нажмите на вариант или введите ответ и выберите «Проверить». Образец появится после Вашей попытки. Устные ответы можно произнести без записи. Внешний ИИ доброволен. Книга ничего не отправляет.</p><p>Книга открывается без регистрации. Кнопка на обложке ведёт во введение и затем к букве M. Треугольник возле примера включает звук. Внизу можно поставить воспроизведение на паузу, начать заново, зациклить или замедлить без изменения высоты голоса.</p>
 <p>В заданиях на слух кнопки ответа включаются после полного воспроизведения. Первая попытка и помощь отмечаются отдельно. В устных пробах сначала говорите сами, затем сравнивайте с образцом. Такой результат — самооценка. Книга не обращается к микрофону.</p>
-<p>Закладка, ответы, очередь и заметки хранятся в браузере, в общем журнале с 1.4.1 по тому же адресу сайта. Подходят копии 1.2, 1.3, 1.4, 1.4.1 и 1.4.2. Прежде чем перемещать файл, сохраните копию из раздела «Мой прогресс». История не переносится между устройствами автоматически.</p>
-<p>Если звук не работает в предпросмотре файла, сохраните HTML и откройте его в полном браузере. Все материалы занятий находятся внутри файла.</p>${jump('p00','Читать введение','primary')}`}
+<p>Закладка, ответы, очередь и заметки хранятся в браузере, в общем журнале с версиями 1.4.1 и 1.4.2 по тому же адресу сайта. Подходят копии 1.2, 1.3, 1.4, 1.4.1, 1.4.2 и 1.4.3. Прежде чем перемещать файл, сохраните копию из раздела «Мой прогресс». История не переносится между устройствами автоматически.</p>
+<p>Если Вы получили ZIP, распакуйте всю папку и откройте index.html в браузере. Звук хранится в папке assets/audio рядом с другими материалами. При переходе с файла на сайт сначала скачайте копию в «Моём прогрессе», затем импортируйте её на сайте.</p>${jump('p00','Читать введение','primary')}`}
 function showPopup(title,html){
  if(!popup.open)popup.showModal()
  $('#popTitle').textContent=title;$('#inside').innerHTML=html;popup.scrollTop=0
@@ -859,7 +879,7 @@ function saveReview(l){
  if(!exclusive)return transact(()=>{if(current==='r'+l)saveReview(l)})
  const box=$('#reviewMsg')
  if(!reviewPassed(l)){
-  box.textContent='Для завершения прослушайте задание и ответьте на обе пробы без подсказок. После ошибки или разбора нажмите «Повторить для тренировки» в нужной пробе. '+(get('reviewed'+l)?'Сохранённое ранее повторение останется в истории.':'Задание остаётся в очереди.')
+  box.textContent='Для завершения прослушайте задание и ответьте на обе пробы без подсказок. После ошибки нажмите «Попробовать ещё раз». Если воспользовались помощью и уже получили верный ответ, нажмите «Повторить для тренировки». '+(get('reviewed'+l)?'Сохранённое ранее повторение останется в истории.':'Задание остаётся в очереди.')
   return
  }
  if(!get('reviewed'+l))set('reviewed'+l,day())
@@ -887,7 +907,7 @@ function diary(){return `<p>${due().length?'Назначено на сегодн
  <p>Закладки, метки чтения, ответы, черновики, личные заметки, повторы и тема хранятся в этом браузере. Копия содержит эти данные. В ней нет книги, аудио и Вашего голоса. Перенос между устройствами вручную.</p>
  <p>До переименования или перемещения файла и очистки данных браузера скачайте копию. Для переноса из локального файла на сайт откройте старую книгу. В «Мой прогресс» → «Копия и перенос» скачайте копию, затем выберите её здесь. Локальный файл и сайт не обмениваются записями автоматически. В версиях 1.2 и 1.3 этот раздел называется «Мои занятия».</p>
  ${btn('id="export"','Скачать копию','primary')}<p><label>Восстановить из файла <input type="file" id="import" accept=".json,application/json"></label></p>
- <p class="fine">Подойдут копии немецкого 1.2, 1.3, 1.4, 1.4.1 и 1.4.2. После проверки файла и Вашего подтверждения данные заменят текущую историю версии 1.4.2. Чтобы оставить себе оба варианта, сначала скачайте текущую копию отдельно.</p>
+ <p class="fine">Подойдут копии немецкого 1.2, 1.3, 1.4, 1.4.1, 1.4.2 и 1.4.3. После проверки файла и Вашего подтверждения данные заменят текущую историю версии 1.4.3. Чтобы оставить себе оба варианта, сначала скачайте текущую копию отдельно.</p>
  ${resetLink()}`}
 function snap(){
  if(preview||!find(current)||tour.open||refreshQueued)return
@@ -979,7 +999,7 @@ function go(id,pre=false,restore=true){
   let l=Number(id[1]),r=/^r[1-6]$/.test(id)
   if(r&&!(get('done'+l)&&get('due'+l)<=day()))return go('diary')
   let title=r?'Возвращение · занятие '+l:titleOf[id]
-  let inner=r?`<p>${get('reviewed'+l)?'Вы уже работали с этой пробой. Теперь она доступна как тренировка.':'Вспомните правило и попробуйте применить его без подсказок.'}</p>${recallBodies[l-1]}${btn('data-repeatday="'+l+'"','Сохранить повторение','primary')}<p id="reviewMsg" role="status"></p>`:id==='practice'?practice():id==='abc'?alphabet():id==='stories'?stories():id==='drill'?drill():id==='diary'?diary():id==='listen'?library():id==='speech'?extraBook(s):$('#refs').innerHTML
+  let inner=r?`<p>${get('reviewed'+l)?'Вы уже работали с этой пробой. Теперь она доступна как тренировка.':'Вспомните правило и попробуйте применить его без подсказок.'}</p>${recallBodies[l-1]}${btn('data-repeatday="'+l+'"','Сохранить повторение','primary')}<p id="reviewMsg" role="status"></p>${l===6?'<section><h2>Ещё две пробы на слух</h2><p>Базье меняет порядок слов. Дослушайте каждую запись и выберите или введите оба слова в том же порядке через пробел. Здесь можно потренироваться без записи в журнал.</p><div id="lab13" data-pair6></div></section>':''}`:id==='practice'?practice():id==='abc'?alphabet():id==='stories'?stories():id==='drill'?drill():id==='diary'?diary():id==='listen'?library():id==='speech'?extraBook(s):$('#refs').innerHTML
   main.innerHTML=`<article><div class="tag">БАЗА. Немецкий · Приложение</div><h1 tabindex="-1">${title}</h1>${jump(backPage().id,'← Вернуться к закладке','outline')}${inner}<div class="btm">${jump(backPage().id,'← Вернуться к закладке')}${nav('home','На обложку')}</div>${allLinks()}</article>`
  }
  $$('main [data-art]').forEach(el=>el.replaceWith(document.getElementById(el.dataset.art).content.cloneNode(true)))
@@ -999,9 +1019,9 @@ function go(id,pre=false,restore=true){
 function exportFile(){
  if(!exclusive&&work.length)return transact(exportFile)
  const data=copy(loadHistory())
- const blob=new Blob([JSON.stringify({course:prefix,version:1,edition:'1.4.2',check:sum14(data),exported:new Date().toISOString(),data})],{type:'application/json'})
+ const blob=new Blob([JSON.stringify({course:prefix,version:1,edition:'1.4.3',check:sum14(data),exported:new Date().toISOString(),data})],{type:'application/json'})
  const link=document.createElement('a')
- link.href=URL.createObjectURL(blob);link.download='Немецкий_мои_занятия_1.4.2_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'
+ link.href=URL.createObjectURL(blob);link.download='Немецкий_мои_занятия_1.4.3_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 const recallMap={},seqMap={}
@@ -1060,7 +1080,7 @@ function valid(k,v){
 function readCopy(j){
  if(!plain(j)||![prefix,version14,version13,oldPrefix].includes(j.course)||!plain(j.data))throw Error()
  const old=j.course===oldPrefix
- const edition=old?'1.2':j.course===version13?'1.3':j.course===version14?'1.4':(j.edition==='1.4.1'?'1.4.1':'1.4.2')
+ const edition=old?'1.2':j.course===version13?'1.3':j.course===version14?'1.4':(['1.4.1','1.4.2'].includes(j.edition)?j.edition:'1.4.3')
  if(!old&&(j.version!==1||j.edition!==edition))throw Error()
  if([prefix,version14].includes(j.course)&&sum14(j.data)!==j.check)throw Error()
  const broken=[],rows={},reopen=[]
@@ -1093,7 +1113,7 @@ const resetLink=()=>nav('reset','Сбросить прогресс','outline his
 const backupLink=()=>btn('data-backup','Скачать копию','outline')
 function resetPanel(){
  stop();snap()
- showPopup('Сбросить прогресс',`<p>Выберите, что удалить из истории немецкого в этой версии. Если Вы пользовались 1.4.1 на этом сайте, у неё общий журнал с 1.4.2. Сохранятся другие курсы, ранее скачанные копии и выбранная тема.</p>
+ showPopup('Сбросить прогресс',`<p>Выберите, что удалить из истории немецкого в этой версии. На этом сайте у версий 1.4.1, 1.4.2 и 1.4.3 общий журнал. Сохранятся другие курсы, ранее скачанные копии и выбранная тема.</p>
  <label>Объём сброса<select id="scope"><option value="">Выберите раздел</option>${planNames.map((name,i)=>`<option value="${i}">${name} </option>`).join('')}<option value="all">Вся книга</option></select></label>
  <div id="impact" aria-live="polite"></div><div class="row historyActions">${backupLink()}${btn('data-cancelhistory','Отмена','outline')}${btn('id="erase" disabled','Удалить выбранное','primary')}</div>`)
  $('#scope').onchange=previewReset
@@ -1149,10 +1169,10 @@ async function importFile(e){
   const history=copy(loadHistory()),expected=historyVersion(history),n=Object.keys(history).length
   const consent=broken.length?`<p role="alert">Слишком длинные черновики конструктора — ${broken.length}. Сборки — ${broken.map(esc).join(', ')}.</p>${confirmBox('skipBadDraft','Пропустить только эти черновики и восстановить остальные записи')}`:''
   showPopup('Восстановить копию',`<p>Версия копии — ${edition}. Записей к восстановлению — ${Object.keys(rows).length}.</p>
-  <p><strong>История этой версии будет заменена целиком.</strong> Сейчас записей — ${n}. Заметки, ответы и закладки, которых нет в выбранном файле, будут утрачены. Версия 1.4.1 на этом сайте использует тот же журнал. Другие курсы не изменятся.</p>
+  <p><strong>История этой версии будет заменена целиком.</strong> Сейчас записей — ${n}. Заметки, ответы и закладки, которых нет в выбранном файле, будут утрачены. Версии 1.4.1 и 1.4.2 на этом сайте используют тот же журнал. Другие курсы не изменятся.</p>
   ${old?'<p>Закладка старого введения ведёт к началу новой главы 00. Метки прочтения этой главы Вы сможете поставить самостоятельно.</p>':''}
   ${reopen.length?`<p>Повторения без самостоятельного ответа вернутся в очередь. Номера занятий — ${reopen.join(', ')}.</p>`:''}
-  ${n?backupLink():''}${consent}${confirmBox('replaceCopy','Подтверждаю замену истории немецкого в версии 1.4.2 данными из файла.')}
+  ${n?backupLink():''}${consent}${confirmBox('replaceCopy','Подтверждаю замену истории немецкого в версии 1.4.3 данными из файла.')}
   <div class="row historyActions">${btn('data-cancelhistory','Отмена','outline')}${btn('id="merge" disabled','Восстановить','primary')}</div>`)
   const skip=$('#skipBadDraft'),yes=$('#replaceCopy'),merge=$('#merge')
   const enabled=()=>yes.checked&&(!skip||skip.checked)
@@ -1164,7 +1184,7 @@ async function importFile(e){
    if(n)exportFile()
    commitHistory(rows,expected,'Копия восстановлена','Загружено записей — '+Object.keys(rows).length+'.'+(n?' Браузеру передана прежняя копия для скачивания.':''),'diary')
   }
- }catch{showPopup('Копия не подходит','Проверьте файл истории немецкого 1.2, 1.3, 1.4, 1.4.1 или 1.4.2. Текущие записи не изменены.')}
+ }catch{showPopup('Копия не подходит','Проверьте файл истории немецкого 1.2, 1.3, 1.4, 1.4.1, 1.4.2 или 1.4.3. Текущие записи не изменены.')}
 }
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b||b.disabled)return
@@ -1268,12 +1288,23 @@ function showTask(root,bring=false){
  const tag=hasSound(t)?'На слух':t.model?'Самопроверка':t.kind?'Самостоятельно':'Проверка гипотезы'
  const sub=st.done?'Разобрано':get('draft.'+k)?'Черновик':st.repeat?'Повтор':'В работе'
  root.id='exercise-'+k
+ if(k==='e107'&&!st.done&&!get('draft.e107')&&!state('e401')?.done&&!root.dataset.uncover){
+  root.innerHTML='<h3 tabindex="-1">Другая встреча</h3><p>Сначала попробуйте попрощаться в задании выше. Среди вариантов следующего вопроса есть подсказка к нему.</p>'+btn('data-uncover','Открыть второй вопрос отдельно','outline')
+  root.querySelector('[data-uncover]').onclick=ev=>{ev.stopPropagation();root.dataset.uncover='1';showTask(root,true)}
+  return
+ }
  root.innerHTML=`<div class="tag">${tag} · №${i} из ${items.length} <span class="state14">${sub}</span></div>
  <h3 tabindex="-1">${esc(t.title)}</h3>
  ${num>1?'<p class="fine">Запись '+(n+1)+' из '+num+'</p>':''}
  ${hasSound(t)?s(u?.t||t.sound||t.model,'Слушать',key)+'<p class="heard fine" role="status">'+(st.done?'':heard?'Запись уже прозвучала. Можно ответить.':'Сначала дослушайте запись до конца.')+'</p>':''}
  <div class="answer14"></div>`
- if(st.done)showResult14(root,t,st,u)
+ if(st.done){
+  showResult14(root,t,st,u)
+  if(k==='e401'){
+   const next=main.querySelector('[data-test="e107"]')
+   if(next?.querySelector('[data-uncover]'))showTask(next)
+  }
+ }
  else if(unlocked)revealInput(root)
  if(bring)focus(root.querySelector('.result')||root.querySelector('.listen, input, textarea, button:not(:disabled)'))
 }
@@ -1295,7 +1326,11 @@ function showResult14(root,t,st,u){
   if(!ok)html+=btn('data-retry','Попробовать ещё раз','primary')
  }
  if(n+1<(t.units?.length||1))html+=btn('data-more','Следующая запись →','primary')
- else html+=btn('data-reset','Повторить для тренировки','outline')
+ else if((t.units?.length||1)>1||t.model||!html.includes('data-retry'))html+=btn('data-reset','Повторить для тренировки','outline')
+ else {
+  root.querySelector('.state14').textContent=st.help?'С помощью':'Нужна поправка'
+  if(!st.repeat)html+='<p class="fine">Первая попытка сохранена. Можно исправить ответ.</p>'
+ }
  if(st.repeat)html+='<p class="fine">Знакомое задание. Первая попытка сохранена.</p>'
  root.querySelector('.answer14').innerHTML=html
 }
@@ -1439,13 +1474,13 @@ function handleTask(root,b){
   if(t.kind==='write'&&!writtenCorrect(t,text)){
    const compact=text.replace(/[\s,·.\-–—]+/gu,'')
    if(!compact)return invalid('Добавьте сам ответ. Разделители не считаются попыткой.')
-   const needed={e402:3,e403:3,e404:3,e205:2,e206:2,e207:2,e208:4,e229:2,e234:2,e235:2,e238:2,e239:2}[k]
+   const needed={e403:3,e404:3,e205:2,e206:2,e207:2,e208:4,e229:2,e234:2,e235:2,e238:2,e239:2}[k]
    if(needed){
     const num=/^[0-9]+$/.test(compact)
     const count=num?compact.length:[229,238,239].includes(+k.slice(1))?text.trim().split(/[\s,·.\-–—]+/u).filter(Boolean).length:Math.floor(compact.length/2)
     if(count<needed)return invalid('Ответ пока неполный. Нужно частей — '+needed+'. Закончите ряд и проверьте ещё раз.')
    }
-   if(['e202','e212','e237','e225','e226'].includes(k)&&compact.length===1)return invalid('Нужно две буквы. Добавьте вторую и повторите проверку.')
+   if(['e202','e237','e226'].includes(k)&&compact.length===1)return invalid('Нужно две буквы. Добавьте вторую и повторите проверку.')
   }
   if(t.opts){
    i=t.opts.findIndex(o=>textValue(o)===textValue(text))
@@ -1453,6 +1488,11 @@ function handleTask(root,b){
     const simplify=v=>textValue(v).toLocaleLowerCase('de').replace(/[.!?]+$/u,'')
     const match=t.opts.map((o,j)=>simplify(o)===simplify(text)?j:-1).filter(x=>x>=0)
     if(match.length===1)i=match[0]
+   }
+   if(i<0&&['e15','e26','e31','e33'].includes(k)){
+    const seq=v=>textValue(v).toLowerCase().match(/^([mn][ai])(?:\s*[·\-–—]\s*|\s*)([mn][ai])$/u)?.slice(1).join('')
+    const pair=seq(text)
+    if(pair)i=t.opts.findIndex(o=>seq(o)===pair)
    }
    if(i<0)return invalid('Укажите один из вариантов целиком. Можно нажать на него.')
   }
@@ -1540,11 +1580,16 @@ function openExercise(k){
  while(d){d.open=true;d=d.parentElement.closest('details')}
  box.scrollIntoView({block:'start'});box.querySelector('h3')?.focus({preventScroll:true})
 }
+function draftLabel(t){
+ const l=lessonForTask(t.key),p=find(t.page)
+ const list=p?taskList(l):Object.values(tasks).filter(a=>!a.page&&recallMap[a.key]===l)
+ return (p?books[l].sub:'Повторение '+l)+' · №'+(list.indexOf(t)+1)+' · '+esc(p?.title||t.title)+'<small>Черновик · '+esc(get('draft.'+t.key).slice(0,48))+'</small>'
+}
 function workLog(){
  const drafts=Object.values(tasks).filter(t=>get('draft.'+t.key)&&!state(t.key)?.done)
  const log=logItems().filter(e=>['hint','ai','help','choice','spoken'].includes(e.type))
  const aids=log.filter(e=>['hint','ai','help'].includes(e.type))
- return `${drafts.length?'<h2>Продолжить ответ</h2>'+drafts.map(t=>exerciseBtn(t,books[lessonForTask(t.key)].sub+' · '+esc(get('draft.'+t.key).slice(0,48)))).join(''):''}
+ return `${drafts.length?'<h2>Продолжить ответ</h2>'+drafts.map(t=>exerciseBtn(t,draftLabel(t))).join(''):''}
  ${aside('Попытки и помощь · обращений за помощью — '+aids.length,log.length?log.reverse().map(e=>{
  const t=tasks[e.key],p=find(t.page)
  return `<div class="log"><b>${p?section14(p):'Повторение '+lessonForTask(e.key)} · ${({hint:'Подсказка Базье',ai:'Открыт вопрос для ИИ',help:'Разбор',spoken:'Самопроверка',choice:e.ok?'Верно':'Ошибка'})[e.type]}${e.aided?' с опорой':''}</b><p>${esc(t.title)}</p>${e.text?'<p>Ваш ответ — '+esc(e.text)+'</p>':''}<small>${new Date(e.time).toLocaleString('ru-RU')}${e.repeat?' · повтор':''}</small> ${exerciseBtn(t,'Вернуться')}</div>`
@@ -1559,7 +1604,7 @@ function startTour(){
  const isHome=current==='home'
  tourSteps=[
  ['nav [data-nav=toc]','Найти тему','В «Учиться» есть поиск по слову и оглавление. Можно посмотреть любой раздел, сохранив закладку.'],
- [isHome?'.cover .primary':find(current)?'.btm .primary':'main [data-page]',isHome?'Открыть книгу':'Продолжить чтение',isHome?'Зелёная кнопка откроет введение или вернёт Вас к месту остановки. Дальше читайте по одной странице.':'Переход ведёт к следующей странице или к закладке. Чтение Вы отмечаете сами.'],
+ [isHome?'.cover .primary':find(current)?'.btm .primary':'main [data-page]',isHome?'Открыть книгу':preview?'Выбрать эту страницу':'Продолжить чтение',isHome?'Эта кнопка откроет введение или вернёт Вас к месту остановки. Дальше читайте по одной странице.':preview?'Нажмите «Учиться отсюда», чтобы выйти из просмотра и работать с заданиями. Пока Вы только знакомитесь с книгой, закладка сохранится.':'Переход ведёт к следующей странице или к закладке. Чтение Вы отмечаете сами.'],
  [isHome?'.homeSound .listen':'main .listen','Послушать и повторить','Треугольник включает звук. Ответ на слух доступен после конца записи.'],
  ['nav [data-nav=practice]','Открыть практику','Выберите занятие и задание. Введите ответ и нажмите «Проверить». Для свободной речи сравните свою попытку с образцом.'],
  ['nav [data-nav=diary]','Вернуться к работе','Здесь Вы найдёте черновики, историю помощи, повторения, копию и сброс. Экскурсию можно снова открыть через «?».']

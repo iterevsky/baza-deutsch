@@ -54,3 +54,9 @@ body:has(main .lit14) header{z-index:1}
 @media(max-width:365px){nav button{padding:5px 4px;font-size:.78rem}.cover .stamp{font-size:.64rem}.cover .scope13{font-size:.8rem}.cover .row .primary{font-size:.89rem}.cover p{font-size:.94rem}.cover .under14{font-size:.78rem}.cover h1{font-size:2.04rem}.cover .homeSound small{font-size:.79rem}}
 @media print{.aid14,.draftMsg,.tools14,.freeMsg,.state14{display:none!important}.test input,.test textarea{display:none}.test .result{color:black}#main .listen{background:none!important;color:inherit!important}}
 
+
+/* 1.4.3. При наведении активный раздел остаётся различимым. */
+nav button[aria-current]:hover:not(:disabled),nav button[aria-current]:focus-visible{color:var(--paper);background:var(--wine)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.listen:focus-visible{outline:3px solid var(--good);outline-offset:3px}
+[data-exercise] small{display:block;font-weight:400}

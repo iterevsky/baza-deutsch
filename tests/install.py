@@ -1,4 +1,4 @@
-"""БАЗА. DEUTSCH · браузерная проверка 1.4.2 в одноразовом локальном профиле Chromium.
+"""БАЗА. DEUTSCH · браузерная проверка 1.4.3 в одноразовом локальном профиле Chromium.
 python install.py ПАПКА_САЙТА
 python install.py ПАПКА_САЙТА --require-install
 Задайте CHROMIUM путём к исполняемому файлу Chromium или установите Playwright Chromium.

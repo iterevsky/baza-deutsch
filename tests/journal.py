@@ -28,13 +28,26 @@ def same_content(a,b):
     before=json.loads(a.evaluate(objects))
     after=json.loads(b.evaluate(objects))
     for k,n in {'pages':47,'tasks':87,'shelves':3,'books':7,'recallBodies':6,'recallMap':12,'info':256}.items():
-        assert before[k]==after[k] and len(before[k])==n,k
+        assert len(before[k])==len(after[k])==n,k
+    # Учебные формулировки изменились. Проверяем все связи с сохранённым журналом.
+    for k in ['recallMap','info']:assert before[k]==after[k],k
+    assert [(p['id'],p['ix'],p['l']) for p in before['pages']]==[(p['id'],p['ix'],p['l']) for p in after['pages']]
+    for k,x in before['tasks'].items():
+        y=after['tasks'][k]
+        for f in ['key','page','kind','sensitive','answers','opts','units','sound','sample','bank','listenFirst','model']:
+            if k=='e26' and f=='opts':
+                assert y[f]==x[f]+['na · ni','ma · mi']
+            elif f=='model' and x.get('kind')=='reflect':
+                assert x.get(f) and y.get(f)
+            else:assert x.get(f)==y.get(f),(k,f)
+    for k,x in before['shelves'].items():
+        for f in ['keys','goal']:assert x[f]==after['shelves'][k][f],(k,f)
     x,y=a.evaluate(ASSETS),b.evaluate(ASSETS)
     assert x==y and len(x['sound'])==len(set(x['sound'].values()))==256
     assert len(set(x['images']))==5 and len(x['fonts'])>0
-    print('Совпали полные объекты 47 страниц, 87 заданий (12 отложенных), трёх конструкторов, разделов, повторений и звукового реестра.')
+    print('Совпали привязки журнала, ключи и стимулы 47 страниц, 87 заданий (12 отложенных), трёх конструкторов, разделов, повторений и звукового реестра.')
     print('Совпали 256 из 256 SHA-256 MP3 и хэши байтов пяти иллюстраций и шрифтов ('+str(len(x['fonts']))+').')
-    print('Сводный SHA-256 канонического JSON учебных объектов',hashlib.sha256(json.dumps(before,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest())
+    print('Сводный SHA-256 JSON исходных объектов 1.4.1',hashlib.sha256(json.dumps(before,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest())
 
 def settle(p):
     p.evaluate("flushHistory()")
@@ -201,6 +214,8 @@ def test(book,site):
         c.set_offline(False)
         srv.unplugged=False
         print('Закрытие вкладки, новая вкладка без сети. Ответ пришёл от сервис-воркера. Журнал совпал.')
+        # Очистка начинается только после ответа CHECK. Иначе фоновая проверка сама откроет кэш.
+        p.wait_for_function("document.querySelector('.brief142')?.textContent==='Готово без сети'",timeout=90000)
         # Удаляем только Cache Storage из одноразового origin, не очищаем локальные данные и IDB.
         cleared=p.evaluate("""async()=>{const before=await caches.keys();for(const n of before)await caches.delete(n);return {count:before.length,left:await caches.keys()}}""")
         assert cleared['count']>=1 and not cleared['left'],cleared

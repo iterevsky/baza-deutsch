@@ -1,7 +1,7 @@
 
 // Оболочка использует существующий диалог помощи. Состояние ученика ей не принадлежит.
 ;(()=>{
-const BUILD142="1.4.2-cd7071c9de5d";
+const BUILD142="1.4.3-d22cedf279fb";
 const file=location.protocol==='file:'
 const support=!file&&window.isSecureContext&&'serviceWorker' in navigator&&'caches' in window
 const sw=support?navigator.serviceWorker:null
@@ -51,7 +51,7 @@ function panel(){
  const os=onDevice()
  const detail=(key,title,content)=>'<'+'details '+(os===key?'open':'')+'><summary>'+title+'</summary><p>'+content+'</p></details>'
  showPopup('Установка и доступ без сети',`<section class="panel142">
- <div class="mark142">${file?'':'<img alt="" src="./icons/192.png" width="52" height="52">'}<div><b>БАЗА. DEUTSCH</b><small>Книга первая · Начало A1 · 1.4.2</small></div></div>
+ <div class="mark142">${file?'':'<img alt="" src="./icons/192.png" width="52" height="52">'}<div><b>БАЗА. DEUTSCH</b><small>Книга первая · Начало A1 · 1.4.3</small></div></div>
  <div class="state142"><p id="pwaStatus142" role="status" aria-live="polite"></p>
  ${support?'<button class="outline" id="pwaCheck142">Проверить копию и обновления</button>':''}</div>
  <button hidden class="primary" id="pwaInstall142">Установить приложение</button><p class="fine" id="pwaInstallMsg142" role="status"></p>

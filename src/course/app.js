@@ -197,7 +197,7 @@ function stop(close=true){
 function togglePlay(on){$('#pause').textContent=on?'Ⅱ':'▶';$('#pause').setAttribute('aria-label',on?'Пауза':'Продолжить звучание')}
 function clip(){
  const z=pl,lock=token
- const key=z.tracks[z.i],el=new Audio('data:audio/mpeg;base64,'+mp3[key])
+ const key=z.tracks[z.i],el=new Audio(mp3[key])
  z.audio=el; z.wait=false;z.ended=false
  el.preservesPitch=true;el.playbackRate=pace
  $('#elapsed').style.width='0%'
@@ -231,12 +231,16 @@ $('#pause').onclick=()=>{
  if(pl.next){pl.i=(pl.i+1)%pl.tracks.length;pl.next=false;clip();return}
  if(a.paused){a.play().catch(()=>stop());togglePlay(true)}else{a.pause();togglePlay(false)}
 }
-$('#hide').onclick=()=>stop()
+$('#hide').onclick=()=>{
+ const origin=pl?.b
+ stop()
+ focus(origin?.isConnected&&origin.getClientRects().length?origin:main.querySelector('h1'))
+}
 $('#restart').onclick=()=>{if(pl)play(pl.b)}
 $('#cycle').onclick=()=>{loop=!loop;$('#cycle').setAttribute('aria-pressed',String(loop));if(loop&&pl?.ended)play(pl.b)}
 $('#slow').onclick=()=>{pace=pace===1?.8:pace===.8?.65:1;$('#slow').textContent=String(pace).replace('.',',')+'×';if(pl?.audio)pl.audio.playbackRate=pace}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!tour.open)snap();if(pl?.blind)stop()}})
-function focus(el){if(!el)return;el.focus({preventScroll:true});let r=el.getBoundingClientRect();if(r.top<76||r.bottom>innerHeight-116)el.scrollIntoView({block:'center'})}
+function focus(el){if(!el)return;el.focus({preventScroll:true});let r=el.getBoundingClientRect();if(r.top<Math.max(76,$('header')?.getBoundingClientRect().bottom||0)||r.bottom>innerHeight-116)el.scrollIntoView({block:'center'})}
 function listened(blind,track){
  if(blind.startsWith('free.')){openFree(blind,track);return}
  if(blind==='drill.0'){labHeard(track);return}
@@ -262,6 +266,12 @@ function seqKnown(id,a){
  return Object.hasOwn(shelves,id)&&Array.isArray(a)&&a.every(x=>shelves[id].keys.includes(x))
 }
 function seqValid(id,a){return seqKnown(id,a)&&a.length<=seqSize(shelves[id])}
+function seqClue(id,arr){
+ if(id==='join')return arr[0]==='m'?'Первое движение верное. Два m оставляют губы сомкнутыми. Нажмите «Назад» и выберите вторую букву, при которой рот откроется.':'Сейчас рот открывается сразу. Очистите сборку и начните со звука, для которого губы должны сомкнуться.'
+ if(id==='swap')return arr[0]==='na'?'Первый слог верен. Нажмите «Назад» и выберите вторым слог, в начале которого встречаются губы.':'Начните с преграды у зубов. Очистите сборку, произнесите начало каждого слога и сравните положение языка.'
+ const i=shelves[id].goal.split(' ').findIndex((v,i)=>arr[i]!==v)
+ return ['Начните со слога ma.','Сохраните m первого слога и поменяйте только гласный.','Оставьте i второго слога и поменяйте только согласный.','Начало четвёртого слога то же, что у третьего. Верните гласный первого слога.'][i]+' Нажмите «Назад» столько раз, чтобы убрать слог №'+(i+1)+' и всё после него.'
+}
 function showSeq(root){
  const id=root.dataset.seq,v=shelves[id],key='seq'+id,arr=state(key)??[],size=seqSize(v)
  root.dataset.draft=JSON.stringify(arr)
@@ -270,7 +280,7 @@ function showSeq(root){
   return
  }
  let word=arr.join(v.goal.includes(' ')?' ':''),full=arr.length>=size
- root.innerHTML=`<div class="tag">Соберите по шагам</div><p>${v.desc}</p><output aria-live="polite" lang="de">${word||'…'}</output><div class="runs">${v.keys.map(k=>btn('data-pick="'+k+'" '+(full?'disabled':''),de(k),'outline')).join('')}${btn('data-undo '+(!arr.length?'disabled':''),'Назад')}${btn('data-empty','Очистить сборку')}</div>`+(full?(v.goal===word?`<div class="result yes" tabindex="-1"><b>Получилось.</b> Теперь произнесите в том же порядке.${sounds([id==='join'?word:arr,'Сверить на слух'])}</div>`:`<p tabindex="-1" class="result">${id==='join'?'Проверьте первое движение. Какая буква потребует сомкнуть губы?':id==='swap'?'Первый слог должен начинаться с [n]. Проверьте и второе начало.':'Сравните со следующим правилом. Начало ma, дальше меняются по очереди гласный, согласный и гласный. Найдите первое расхождение.'}</p>`):'')
+ root.innerHTML=`<div class="tag">Соберите по шагам</div><p>${v.desc}</p><output aria-live="polite" lang="de">${word||'…'}</output><div class="runs">${v.keys.map(k=>btn('data-pick="'+k+'" '+(full?'disabled':''),de(k),'outline')).join('')}${btn('data-undo '+(!arr.length?'disabled':''),'Назад')}${btn('data-empty','Очистить сборку')}</div>`+(full?(v.goal===word?`<div class="result yes" tabindex="-1"><b>Получилось.</b> Теперь произнесите в том же порядке.${sounds([id==='join'?word:arr,'Сверить на слух'])}</div>`:`<p tabindex="-1" class="result">${seqClue(id,arr)}</p>`):'')
 }
 function handleSeq(root,b){
  if(!exclusive&&!preview)return transact(()=>{if(root.isConnected&&b.isConnected)handleSeq(root,b)})
@@ -298,15 +308,15 @@ const tocLine=(l,pre=false)=>btn((pre?'data-look':'data-page')+'="p'+l+'0"',`<i>
 function home(){
  const p=bookmark(),started=!!(get('mark')||get('introMark')),next=due()
  return `<div class="cover">
- <div class="offer"><div class="stamp">Книга первая · Начало A1 · 1.4.1</div>
+ <div class="offer"><div class="stamp">Книга первая · Начало A1 · 1.4.3</div>
  <h1 tabindex="-1">Немецкий язык<br> <em>с нуля</em></h1>
- <p>Сначала Вы услышите <span lang="de">Hallo!</span> и ответите на приветствие. Затем разберётесь, почему буква <span lang="de">M</span> называется «эм», а слово <span lang="de">Mama</span> начинается без «э».</p>
+ <p>Сначала Вы услышите <span lang="de">Hallo!</span> и ответите на приветствие. Затем сравните, как называют букву <span lang="de">M</span> и как начинается слово <span lang="de">Mama</span>.</p>
  <p class="fine scope13">Введение и шесть занятий. Алфавит заранее знать не нужно. Цель всей программы — самостоятельная речь на уровне B2.</p>
  ${started?`<p class="where">${books[p.l].sub} · ${p.title}</p>`:''}
  <div class="row start14">${jump(p.id,(started?'Продолжить':'Начать самостоятельно')+' →','primary')}${btn('data-tour','Показать, как пользоваться','tourStart')}</div>
  <div class="under14">${started?jump(group(p.l)[0].id,'С начала темы','restartTheme'):'Начните с введения · 8 шагов'} <span>·</span> ${jump('p10','К занятию 1')}</div>
  ${next.length?nav('diary','Повторение на сегодня · '+next.length,'outline'):''}
- <div class="homeSound">${s('C03','Hallo!')}<small>«Привет!» Ответьте тем же словом.</small></div></div>
+ <div class="homeSound">${s('C03','Hallo!')}<small>«Привет!» Ответьте тем же словом.</small></div><div class="entry142"><button type="button" data-pwa142><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span class="action142">Установка и доступ без сети</span></button><span role="status" class="brief142"></span></div></div>
  <figure><span data-art="art"></span><figcaption>Базыч и Базье открывают мастерскую</figcaption></figure></div>
  <div class="insideCover"><section class="openBook">
  <div><div class="tag">Что открыть сегодня</div>
@@ -327,7 +337,7 @@ function home(){
  <section class="soundShelf"><div class="tag">Можно послушать уже сейчас</div><h2>За окнами мастерской</h2>
  <p>В саду на скамейке кто-то устроился на красной книге. Послушайте рассказ. Уловите хотя бы одно слово, которое хочется повторить.</p>
  <div class="row">${s('scene2','Книга в саду')}${nav('stories','Читать и слушать →')}</div></section>
- ${allLinks()}<div class="colophon"><span>БАЗА. Немецкий · 1.4.1 · Синтетическая речь · Работает без сети</span>${resetLink()}</div></div>`
+ ${allLinks()}<div class="colophon"><span>БАЗА. Немецкий · 1.4.3 · Синтетическая речь · Начало A1</span>${resetLink()}</div></div>`
 }
 
 function due(){return [1,2,3,4,5,6].filter(l=>get('due'+l,Infinity)<=day()&&get('done'+l)&&!get('reviewed'+l))}
@@ -350,19 +360,19 @@ function renderPage(p){
  ${!preview?`<div id="readStatus">${markRead(p)}</div>`:''}
  ${!preview&&l&&last?endLesson(l):''}
  <div class="btm">${before?jump(before.id,'← Назад'):nav('home','← Обложка')}
- ${after?jump(after.id,(preview?'Просмотреть · '+after.title:!l&&last?'Начать первое занятие':last?books[after.l].sub:after.title)+' →','primary'):nav('diary','К итогам →','primary')}
- ${preview?(last&&after?btn('data-direct data-page="'+after.id+'"','Начать занятие '+after.l,'outline'):btn('data-adopt','Учиться отсюда','outline'))+nav('return','К закладке'):''}
+ ${after?jump(after.id,(preview?'Просмотреть · '+after.title:!l&&last?'Начать первое занятие':last?books[after.l].sub:after.title)+' →',preview?'outline':'primary'):nav('diary','К итогам →',preview?'outline':'primary')}
+ ${preview?btn('data-adopt','Учиться отсюда','primary')+(last&&after?btn('data-direct data-page="'+after.id+'"','Начать занятие '+after.l,'outline'):'')+nav('return','К закладке'):''}
  ${!l&&!preview&&get('mark')?btn('data-direct data-page="'+get('mark')+'"','Вернуться к занятию','outline'):''}</div>
  <p class="fine">${l?books[l].name+' · ':''}Если звук недоступен, можно продолжить чтение и позже вернуться к слуховым заданиям.</p>
  ${allLinks()}</article>`
 }
 
 function guide(){return `<div class="row">${btn('data-tour','Показать, как пользоваться','primary')}${nav('abc','Алфавит','outline')}${nav('listen','Фонотека','outline')}</div>
-<p><b>Учиться</b> открывает оглавление и поиск. Выберите раздел для просмотра, затем «Учиться отсюда». Внизу каждой страницы есть переход дальше.</p>
+<button type="button" class="help142" data-pwa142><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span class="action142">Установка и доступ без сети</span></button><p><b>Учиться</b> открывает оглавление и поиск. Выберите раздел для просмотра, затем «Учиться отсюда». Внизу каждой страницы есть переход дальше.</p>
 <p><b>Практика</b> ведёт прямо к заданию. Нажмите на вариант или введите ответ и выберите «Проверить». Образец появится после Вашей попытки. Устные ответы можно произнести без записи. Внешний ИИ доброволен. Книга ничего не отправляет.</p><p>Книга открывается без регистрации. Кнопка на обложке ведёт во введение и затем к букве M. Треугольник возле примера включает звук. Внизу можно поставить воспроизведение на паузу, начать заново, зациклить или замедлить без изменения высоты голоса.</p>
 <p>В заданиях на слух кнопки ответа включаются после полного воспроизведения. Первая попытка и помощь отмечаются отдельно. В устных пробах сначала говорите сами, затем сравнивайте с образцом. Такой результат — самооценка. Книга не обращается к микрофону.</p>
-<p>Закладка, ответы, очередь и заметки хранятся в браузере, отдельно от прежних версий. Подходят копии 1.2, 1.3, 1.4 и 1.4.1. Прежде чем перемещать файл, сохраните копию из раздела «Мой прогресс». История не переносится между устройствами автоматически.</p>
-<p>Если звук не работает в предпросмотре файла, сохраните HTML и откройте его в полном браузере. Все материалы занятий находятся внутри файла.</p>${jump('p00','Читать введение','primary')}`}
+<p>Закладка, ответы, очередь и заметки хранятся в браузере, в общем журнале с версиями 1.4.1 и 1.4.2 по тому же адресу сайта. Подходят копии 1.2, 1.3, 1.4, 1.4.1, 1.4.2 и 1.4.3. Прежде чем перемещать файл, сохраните копию из раздела «Мой прогресс». История не переносится между устройствами автоматически.</p>
+<p>Если Вы получили ZIP, распакуйте всю папку и откройте index.html в браузере. Звук хранится в папке assets/audio рядом с другими материалами. При переходе с файла на сайт сначала скачайте копию в «Моём прогрессе», затем импортируйте её на сайте.</p>${jump('p00','Читать введение','primary')}`}
 function showPopup(title,html){
  if(!popup.open)popup.showModal()
  $('#popTitle').textContent=title;$('#inside').innerHTML=html;popup.scrollTop=0
@@ -422,7 +432,7 @@ function saveReview(l){
  if(!exclusive)return transact(()=>{if(current==='r'+l)saveReview(l)})
  const box=$('#reviewMsg')
  if(!reviewPassed(l)){
-  box.textContent='Для завершения прослушайте задание и ответьте на обе пробы без подсказок. После ошибки или разбора нажмите «Повторить для тренировки» в нужной пробе. '+(get('reviewed'+l)?'Сохранённое ранее повторение останется в истории.':'Задание остаётся в очереди.')
+  box.textContent='Для завершения прослушайте задание и ответьте на обе пробы без подсказок. После ошибки нажмите «Попробовать ещё раз». Если воспользовались помощью и уже получили верный ответ, нажмите «Повторить для тренировки». '+(get('reviewed'+l)?'Сохранённое ранее повторение останется в истории.':'Задание остаётся в очереди.')
   return
  }
  if(!get('reviewed'+l))set('reviewed'+l,day())
@@ -448,9 +458,9 @@ function diary(){return `<p>${due().length?'Назначено на сегодн
  ${workLog()}${introLog()}${[1,2,3,4,5,6].map(results).join('')}
  <h2 id="backupTitle" tabindex="-1">Копия истории</h2>
  <p>Закладки, метки чтения, ответы, черновики, личные заметки, повторы и тема хранятся в этом браузере. Копия содержит эти данные. В ней нет книги, аудио и Вашего голоса. Перенос между устройствами вручную.</p>
- <p>До переименования или перемещения файла и очистки данных браузера скачайте копию. Для переноса из 1.4 скачайте копию в старой книге в разделе «Мой прогресс» и выберите её здесь. В версиях 1.2 и 1.3 этот раздел называется «Мои занятия».</p>
+ <p>До переименования или перемещения файла и очистки данных браузера скачайте копию. Для переноса из локального файла на сайт откройте старую книгу. В «Мой прогресс» → «Копия и перенос» скачайте копию, затем выберите её здесь. Локальный файл и сайт не обмениваются записями автоматически. В версиях 1.2 и 1.3 этот раздел называется «Мои занятия».</p>
  ${btn('id="export"','Скачать копию','primary')}<p><label>Восстановить из файла <input type="file" id="import" accept=".json,application/json"></label></p>
- <p class="fine">Подойдут копии немецкого 1.2, 1.3, 1.4 и 1.4.1. После проверки файла и Вашего подтверждения данные заменят текущую историю версии 1.4.1. Чтобы оставить себе оба варианта, сначала скачайте текущую копию отдельно.</p>
+ <p class="fine">Подойдут копии немецкого 1.2, 1.3, 1.4, 1.4.1, 1.4.2 и 1.4.3. После проверки файла и Вашего подтверждения данные заменят текущую историю версии 1.4.3. Чтобы оставить себе оба варианта, сначала скачайте текущую копию отдельно.</p>
  ${resetLink()}`}
 function snap(){
  if(preview||!find(current)||tour.open||refreshQueued)return
@@ -542,7 +552,7 @@ function go(id,pre=false,restore=true){
   let l=Number(id[1]),r=/^r[1-6]$/.test(id)
   if(r&&!(get('done'+l)&&get('due'+l)<=day()))return go('diary')
   let title=r?'Возвращение · занятие '+l:titleOf[id]
-  let inner=r?`<p>${get('reviewed'+l)?'Вы уже работали с этой пробой. Теперь она доступна как тренировка.':'Вспомните правило и попробуйте применить его без подсказок.'}</p>${recallBodies[l-1]}${btn('data-repeatday="'+l+'"','Сохранить повторение','primary')}<p id="reviewMsg" role="status"></p>`:id==='practice'?practice():id==='abc'?alphabet():id==='stories'?stories():id==='drill'?drill():id==='diary'?diary():id==='listen'?library():id==='speech'?extraBook(s):$('#refs').innerHTML
+  let inner=r?`<p>${get('reviewed'+l)?'Вы уже работали с этой пробой. Теперь она доступна как тренировка.':'Вспомните правило и попробуйте применить его без подсказок.'}</p>${recallBodies[l-1]}${btn('data-repeatday="'+l+'"','Сохранить повторение','primary')}<p id="reviewMsg" role="status"></p>${l===6?'<section><h2>Ещё две пробы на слух</h2><p>Базье меняет порядок слов. Дослушайте каждую запись и выберите или введите оба слова в том же порядке через пробел. Здесь можно потренироваться без записи в журнал.</p><div id="lab13" data-pair6></div></section>':''}`:id==='practice'?practice():id==='abc'?alphabet():id==='stories'?stories():id==='drill'?drill():id==='diary'?diary():id==='listen'?library():id==='speech'?extraBook(s):$('#refs').innerHTML
   main.innerHTML=`<article><div class="tag">БАЗА. Немецкий · Приложение</div><h1 tabindex="-1">${title}</h1>${jump(backPage().id,'← Вернуться к закладке','outline')}${inner}<div class="btm">${jump(backPage().id,'← Вернуться к закладке')}${nav('home','На обложку')}</div>${allLinks()}</article>`
  }
  $$('main [data-art]').forEach(el=>el.replaceWith(document.getElementById(el.dataset.art).content.cloneNode(true)))
@@ -562,9 +572,9 @@ function go(id,pre=false,restore=true){
 function exportFile(){
  if(!exclusive&&work.length)return transact(exportFile)
  const data=copy(loadHistory())
- const blob=new Blob([JSON.stringify({course:prefix,version:1,edition:'1.4.1',check:sum14(data),exported:new Date().toISOString(),data})],{type:'application/json'})
+ const blob=new Blob([JSON.stringify({course:prefix,version:1,edition:'1.4.3',check:sum14(data),exported:new Date().toISOString(),data})],{type:'application/json'})
  const link=document.createElement('a')
- link.href=URL.createObjectURL(blob);link.download='Немецкий_мои_занятия_1.4.1_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'
+ link.href=URL.createObjectURL(blob);link.download='Немецкий_мои_занятия_1.4.3_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 const recallMap={},seqMap={}
@@ -623,7 +633,7 @@ function valid(k,v){
 function readCopy(j){
  if(!plain(j)||![prefix,version14,version13,oldPrefix].includes(j.course)||!plain(j.data))throw Error()
  const old=j.course===oldPrefix
- const edition=old?'1.2':j.course===version13?'1.3':j.course===version14?'1.4':'1.4.1'
+ const edition=old?'1.2':j.course===version13?'1.3':j.course===version14?'1.4':(['1.4.1','1.4.2'].includes(j.edition)?j.edition:'1.4.3')
  if(!old&&(j.version!==1||j.edition!==edition))throw Error()
  if([prefix,version14].includes(j.course)&&sum14(j.data)!==j.check)throw Error()
  const broken=[],rows={},reopen=[]
@@ -656,7 +666,7 @@ const resetLink=()=>nav('reset','Сбросить прогресс','outline his
 const backupLink=()=>btn('data-backup','Скачать копию','outline')
 function resetPanel(){
  stop();snap()
- showPopup('Сбросить прогресс',`<p>Выберите, что удалить из истории немецкого в этой версии. Сохранятся другие курсы, прежняя версия, ранее скачанные копии и выбранная тема.</p>
+ showPopup('Сбросить прогресс',`<p>Выберите, что удалить из истории немецкого в этой версии. На этом сайте у версий 1.4.1, 1.4.2 и 1.4.3 общий журнал. Сохранятся другие курсы, ранее скачанные копии и выбранная тема.</p>
  <label>Объём сброса<select id="scope"><option value="">Выберите раздел</option>${planNames.map((name,i)=>`<option value="${i}">${name} </option>`).join('')}<option value="all">Вся книга</option></select></label>
  <div id="impact" aria-live="polite"></div><div class="row historyActions">${backupLink()}${btn('data-cancelhistory','Отмена','outline')}${btn('id="erase" disabled','Удалить выбранное','primary')}</div>`)
  $('#scope').onchange=previewReset
@@ -712,10 +722,10 @@ async function importFile(e){
   const history=copy(loadHistory()),expected=historyVersion(history),n=Object.keys(history).length
   const consent=broken.length?`<p role="alert">Слишком длинные черновики конструктора — ${broken.length}. Сборки — ${broken.map(esc).join(', ')}.</p>${confirmBox('skipBadDraft','Пропустить только эти черновики и восстановить остальные записи')}`:''
   showPopup('Восстановить копию',`<p>Версия копии — ${edition}. Записей к восстановлению — ${Object.keys(rows).length}.</p>
-  <p><strong>История этой версии будет заменена целиком.</strong> Сейчас записей — ${n}. Заметки, ответы и закладки, которых нет в выбранном файле, будут утрачены. Другие курсы и прежняя версия останутся без изменений.</p>
+  <p><strong>История этой версии будет заменена целиком.</strong> Сейчас записей — ${n}. Заметки, ответы и закладки, которых нет в выбранном файле, будут утрачены. Версии 1.4.1 и 1.4.2 на этом сайте используют тот же журнал. Другие курсы не изменятся.</p>
   ${old?'<p>Закладка старого введения ведёт к началу новой главы 00. Метки прочтения этой главы Вы сможете поставить самостоятельно.</p>':''}
   ${reopen.length?`<p>Повторения без самостоятельного ответа вернутся в очередь. Номера занятий — ${reopen.join(', ')}.</p>`:''}
-  ${n?backupLink():''}${consent}${confirmBox('replaceCopy','Подтверждаю замену истории немецкого в версии 1.4.1 данными из файла.')}
+  ${n?backupLink():''}${consent}${confirmBox('replaceCopy','Подтверждаю замену истории немецкого в версии 1.4.3 данными из файла.')}
   <div class="row historyActions">${btn('data-cancelhistory','Отмена','outline')}${btn('id="merge" disabled','Восстановить','primary')}</div>`)
   const skip=$('#skipBadDraft'),yes=$('#replaceCopy'),merge=$('#merge')
   const enabled=()=>yes.checked&&(!skip||skip.checked)
@@ -727,7 +737,7 @@ async function importFile(e){
    if(n)exportFile()
    commitHistory(rows,expected,'Копия восстановлена','Загружено записей — '+Object.keys(rows).length+'.'+(n?' Браузеру передана прежняя копия для скачивания.':''),'diary')
   }
- }catch{showPopup('Копия не подходит','Проверьте файл истории немецкого 1.2, 1.3, 1.4 или 1.4.1. Текущие записи не изменены.')}
+ }catch{showPopup('Копия не подходит','Проверьте файл истории немецкого 1.2, 1.3, 1.4, 1.4.1, 1.4.2 или 1.4.3. Текущие записи не изменены.')}
 }
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b||b.disabled)return

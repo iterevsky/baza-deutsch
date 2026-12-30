@@ -1,7 +1,7 @@
 {
-  "courseVersion": "1.4.2",
+  "courseVersion": "1.4.3",
   "package": "modular",
-  "build": "1.4.2-cd7071c9de5d",
-  "sourceZipSha256": "8aa3fd7e2bb6b448a641e8ca8a4c9b7de3b01669111c8f900d2f827da8a1af6c",
+  "build": "1.4.3-d22cedf279fb",
+  "baseCommit": "af5f374543c8fe3a4ce65382a0509cd38a6a9f9b",
   "resources": 282
 }
